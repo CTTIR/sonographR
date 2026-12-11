@@ -4,12 +4,12 @@
 
 [![R-CMD-check](https://github.com/CTTIR/sonographR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/CTTIR/sonographR/actions/workflows/R-CMD-check.yaml)
 [![Documentation](https://github.com/CTTIR/sonographR/actions/workflows/pkgdown.yaml/badge.svg)](https://cttir.github.io/sonographR/)
-[![R-universe](https://cttir.r-universe.dev/badges/sonographR)](https://cttir.r-universe.dev/sonographR)
+[![Test coverage](https://github.com/CTTIR/sonographR/actions/workflows/test-coverage.yaml/badge.svg)](https://github.com/CTTIR/sonographR/actions/workflows/test-coverage.yaml)
 [![Licence: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE.md)
 
 sonographR connects DICOM ultrasound, acquisition context, reviewed regions of
 interest, repeated measurements and reproducible figures. It is part of the
-**CTTIR DICOM Imaging** group, with workflows for trauma and orthopaedic imaging
+[**CTTIR DICOM Imaging**](https://github.com/CTTIR#dicom-imaging) group, with workflows for trauma and orthopaedic imaging
 research: compartment perfusion, muscle and soft tissue, vascular measurements,
 eFAST collection and spatial ultrasound reconstruction.
 
@@ -23,18 +23,15 @@ eFAST collection and spatial ultrasound reconstruction.
 # Development release
 install.packages("pak")
 pak::pak("CTTIR/sonographR")
-
-# CTTIR binary/source repository, once its build is available
-install.packages("sonographR", repos = c(
-  "https://cttir.r-universe.dev", "https://cloud.r-project.org"
-))
 ```
 
 Requires R >= 4.1. DICOM decoding uses `dicomr`; source installation of that
 dependency needs its documented libjpeg and zlib development libraries.
 Python and a GPU are not required. Interactive 3D optionally uses `rgl`.
 Version 0.1.0 is a development release prepared for CRAN review; it has not been
-submitted to or accepted by CRAN.
+submitted to or accepted by CRAN. As of 11 December 2026, the package is
+[registered for R-universe](https://github.com/CTTIR/cttir.r-universe.dev/blob/main/packages.json)
+but is not yet indexed there; use the GitHub installation above.
 
 ## A complete first measurement
 
@@ -149,6 +146,11 @@ ultrasound_downloads()  # Bounded samples with pinned SHA-256 checksums
 # For a listed noncommercial sample, also set academic_use = TRUE.
 ```
 
+TCIA may rebuild ZIP containers with different timestamps. If the archive hash
+changes, every member name, size and SHA-256 must still match the pinned
+manifest. Changed imaging data or licence files are rejected; the receipt
+records the actual archive hash and verification method.
+
 [Open-data walkthrough](https://cttir.github.io/sonographR/articles/open-data-validation.html) ·
 [Reproduction scripts and results](https://github.com/CTTIR/sonographR/blob/main/validation/README.md)
 
@@ -159,12 +161,24 @@ DICOM readers, PLUS, 3D Slicer and specialist segmentation software. The
 [concept](https://github.com/CTTIR/sonographR/blob/main/design/CONCEPT.md) specifies units, array conventions, inference
 boundaries and staged acceptance criteria.
 
+The version 0.1.0 release record, checked on **11 December 2026**, includes:
+
+| Check | Verified result |
+|---|---|
+| Full local `R CMD check --as-cran`, including the PDF manual | 0 errors, 0 warnings; one expected new-submission note |
+| Offline tests | 184 assertions pass, with no warnings or skipped tests |
+| Hosted R checks | Windows and macOS release; Linux release, devel, oldrel-1 and oldrel-3 pass |
+| Test coverage | 86.37% hosted and 88.20% locally; the hosted gate requires at least 85% |
+| Independent DICOM comparison | All decoded pixels, selected spacing and timing match for 18 objects from three collections |
+| Fresh downloads | Four TCIA archives verified member by member, plus one individual DICOM file |
+
 All six installed vignettes and examples run offline on synthetic data. Tests
 cover asymmetric pixel orientation, anisotropic calibration, repeated-subject
 splits, known-truth reconstruction, missing coverage and protected exports.
-CI checks Linux, Windows and macOS. Real-data validation is a separate,
-reproducible opt-in workflow; [release evidence](https://github.com/CTTIR/sonographR/blob/main/validation/README.md) records
-what was actually tested.
+Real-data validation is a separate, reproducible opt-in workflow. The
+[release evidence](https://github.com/CTTIR/sonographR/blob/main/validation/README.md)
+and [machine-readable record](https://github.com/CTTIR/sonographR/blob/main/validation/results/release.json)
+identify the tested source, artifact hash, platform runs and reproduction steps.
 
 Research software: no diagnostic classifier, compartment-pressure estimate or
 treatment recommendation is supplied. Exported display intensity is not raw
