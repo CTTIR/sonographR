@@ -1,0 +1,5 @@
+schema: 1
+kind: r-package
+title: sonographR
+status: active
+description: "Ultrasound collection, calibrated analysis and reconstruction for trauma research"
