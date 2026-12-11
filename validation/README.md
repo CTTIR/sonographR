@@ -67,18 +67,18 @@ checks. CRAN readiness is not CRAN acceptance; no submission is automated.
 
 ## Version 0.1.0 qualification, 11 December 2026
 
-- Source package built successfully, approximately 203 KiB, containing six
+- Source package built successfully, approximately 206 KiB, containing six
   rendered vignettes and only a synthetic DICOM fixture.
 - Full local `R CMD check --as-cran` on Ubuntu 26.04 / R 4.6.1: **0 errors,
   0 warnings, 1 NOTE (new submission)**. PDF and HTML manuals, examples, tests,
   rebuilt vignettes and incoming URLs passed.
 - **184 expectations**, no failed tests, warnings or skipped tests.
-- **88.20% test-only line coverage**; the shared suite CI enforces an absolute
-  85% floor. Per-line details are in `results/coverage-by-line.csv`.
+- **88.20% local test-only line coverage**; the hosted suite measured **86.37%**
+  and passed its absolute 85% floor. Both measurements are environment-specific. Per-line details are in `results/coverage-by-line.csv`.
 - Linux release/devel/oldrel-1/oldrel-3, Windows release and macOS release all
-  passed for source commit `1708d53f9966e364512420d594691f4422d15240`:
-  [six-platform check](https://github.com/CTTIR/sonographR/actions/runs/48741486864).
-- The [documentation deployment](https://github.com/CTTIR/sonographR/actions/runs/48741486327)
+  passed for source commit `0c199a0ac187079040df6c8f2bd8f67fdd512504`:
+  [six-platform check](https://github.com/CTTIR/sonographR/actions/runs/48743378681).
+- The [documentation deployment](https://github.com/CTTIR/sonographR/actions/runs/48743378374)
   passed. Rendered local links, anchors and assets passed inspection; the live
   tutorial, real-data figures and interactive widget assets returned HTTP 200.
   Static figures were visually reviewed. The browser host was unavailable for
@@ -86,10 +86,16 @@ checks. CRAN readiness is not CRAN acceptance; no submission is automated.
   during both local and hosted documentation builds.
 - All 16 original download files passed the package download API's cached
   checksum verification; raw originals are preserved separately from Git.
+  Fresh requests for all four TCIA archives and one noncommercial DICOM sample
+  also passed. [Fresh download receipts](results/fresh-downloads.csv) record
+  four archive-member verifications and one direct-file verification. Regression
+  tests reject altered contents even when member names and sizes are unchanged.
 - CTTIR's website deployment passed with the DICOM Imaging entry. R-universe
   registration and sonographR's upstream identity check passed. The broader
   registry's upstream job reports failures in four pre-existing entries, and
-  hosted R-universe availability remains an asynchronous external step.
+  the hosted universe refresh also fails on those inaccessible sources.
+  R-universe availability is therefore still blocked externally; the documented
+  GitHub installation route is available.
 
 See `results/release.json` for the source artifact hash and check references.
 CRAN has not reviewed or accepted this release, and none of these checks

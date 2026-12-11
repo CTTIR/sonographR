@@ -2,9 +2,9 @@
   "package": "sonographR",
   "version": "0.1.0",
   "review_date": "2026-12-11",
-  "source_commit": "1708d53f9966e364512420d594691f4422d15240",
-  "source_archive_sha256": "fdef1645f47fcaea186368f93e4f788973be405732809b8932eb8208bb213191",
-  "source_archive_bytes": 207102,
+  "source_commit": "0c199a0ac187079040df6c8f2bd8f67fdd512504",
+  "source_archive_sha256": "ed38b0515ce8b09fd5c86fa438770fcdd3b455b7e9b48392b5a9cf06c737e7dd",
+  "source_archive_bytes": 211230,
   "r_cmd_check": {
     "errors": 0,
     "warnings": 0,
@@ -16,12 +16,13 @@
     "platform": "Ubuntu 26.04"
   },
   "tests": {
-    "expectations": 171,
+    "expectations": 184,
     "failures": 0,
     "warnings": 0,
     "skipped": 0,
-    "line_coverage_percent": 87.97,
-    "ci_floor_percent": 85
+    "line_coverage_percent": 88.2,
+    "ci_floor_percent": 85,
+    "hosted_line_coverage_percent": 86.37
   },
   "external_dicom": {
     "files": 18,
@@ -30,8 +31,14 @@
     "all_geometry_equal": true,
     "all_timing_equal": true
   },
-  "ci_check_url": "https://github.com/CTTIR/sonographR/actions/runs/48741486864",
+  "ci_check_url": "https://github.com/CTTIR/sonographR/actions/runs/48743378681",
   "documentation_url": "https://cttir.github.io/sonographR/",
   "cran_submitted": false,
-  "clinical_validation": false
+  "clinical_validation": false,
+  "ci_coverage_url": "https://github.com/CTTIR/sonographR/actions/runs/48743378718",
+  "ci_documentation_url": "https://github.com/CTTIR/sonographR/actions/runs/48743378374",
+  "fresh_downloads": {
+    "archives_verified_by_members": 4,
+    "individual_files_verified": 1
+  }
 }

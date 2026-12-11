@@ -17,8 +17,8 @@ interactive 3D is shown in a website-only article and requires rgl.
 
 ## Additional validation
 
-184 test expectations pass. Test-only line coverage is 88.20%, with an 85%
-CI floor. A separate opt-in validation compared all pixels, selected spacing
+184 test expectations pass. Local test-only line coverage is 88.20%; hosted coverage is 86.37%, passing
+the 85% CI floor. A separate opt-in validation compared all pixels, selected spacing
 and available timing of 18 public DICOM objects against pydicom. External
 source files retain their original licences and are not in the source tarball.
 Only an independently constructed synthetic DICOM fixture is bundled.

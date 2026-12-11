@@ -88,6 +88,7 @@ participant_means <- aggregate_repeats(observations)
 
 ![Paired synthetic study after aggregating technical repeats](man/figures/paired-study.png)
 
+Lines connect paired participant means; orange points show their group mean.
 Frame count is not participant count. Choose the estimand before aggregating;
 an average of individual relative changes is different from a ratio of means.
 Zero baselines produce undefined relative changes, not invented percentages.
