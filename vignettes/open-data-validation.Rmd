@@ -43,8 +43,12 @@ v$provenance$spacing_candidates
 plot_volume(downsample_volume(v,3))
 ```
 
-Downloads retain source bytes and a CSV receipt. A cached file with a different
-checksum stops the operation instead of being overwritten. Noncommercial
+Downloads retain source bytes and a CSV receipt. TCIA rebuilds ZIP containers
+with new timestamps, so their archive hash can change while their contents do
+not. Each member name, byte count and SHA-256 must then match the pinned member
+manifest, including the licence file. The receipt records the actual archive
+hash and the verification method. Changed, missing or additional members are
+rejected; mismatching cached files are preserved. Noncommercial
 samples require `academic_use=TRUE` for eligible use; this flag does not expand
 the upstream licence. Read the original collection terms and cite its authors.
 

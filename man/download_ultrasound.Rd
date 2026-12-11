@@ -19,7 +19,11 @@ Path invisibly, with a CSV receipt beside the verified file.
 }
 \description{
 Downloads occur only when this function is explicitly called. Original files
-and archives are retained as delivered; archives are not extracted. Review
+and archives are retained as delivered. When a provider repackages a ZIP,
+every member name, size and SHA-256 must match the pinned member manifest.
+Verification extracts only those listed members to a temporary directory
+and removes that directory afterwards. The receipt records the actual archive
+hash and verification method. Review
 the source licence and citation before reuse. No images are bundled with
 the package except independently constructed synthetic fixtures.
 }

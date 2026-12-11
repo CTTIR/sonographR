@@ -27,7 +27,11 @@ Create a separate data directory. Inspect `ultrasound_downloads()` and call
 `RAW_ROOT/prostate/Prostate-MRI-US-Biopsy-0001/` (and 0002, 0003), the liver archive
 into `RAW_ROOT/liver/LiverUS-107/`, and put the 12 individual Clinical Ultrasound
 Image Repository DICOMs in `RAW_ROOT/monai/`. Use `academic_use=TRUE` for eligible
-noncommercial samples. Preserve the original archives and download receipts.
+noncommercial samples. Preserve the original archives and download receipts. TCIA ZIP timestamps
+change between requests: the downloader verifies every member against
+`inst/extdata/download-members.csv` when the container hash differs. Changed
+DICOM bytes, licence files, names or sizes are rejected; the receipt records the
+actual container hash.
 
 ```sh
 R CMD INSTALL .
@@ -68,8 +72,8 @@ checks. CRAN readiness is not CRAN acceptance; no submission is automated.
 - Full local `R CMD check --as-cran` on Ubuntu 26.04 / R 4.6.1: **0 errors,
   0 warnings, 1 NOTE (new submission)**. PDF and HTML manuals, examples, tests,
   rebuilt vignettes and incoming URLs passed.
-- **171 expectations**, no failed tests, warnings or skipped tests.
-- **87.97% test-only line coverage**; the shared suite CI enforces an absolute
+- **184 expectations**, no failed tests, warnings or skipped tests.
+- **88.20% test-only line coverage**; the shared suite CI enforces an absolute
   85% floor. Per-line details are in `results/coverage-by-line.csv`.
 - Linux release/devel/oldrel-1/oldrel-3, Windows release and macOS release all
   passed for source commit `1708d53f9966e364512420d594691f4422d15240`:

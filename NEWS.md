@@ -11,3 +11,5 @@
   choices, voxel surfaces, NRRD/PLY export and optional interactive viewing.
 * Includes independent synthetic examples and checksum-pinned external data
   manifests with original licence and citation information.
+* Verifies dynamically rebuilt download archives against pinned member names,
+  sizes and SHA-256 values, while recording each delivered container hash.

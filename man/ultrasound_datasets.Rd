@@ -11,7 +11,8 @@ ultrasound_downloads()
 }
 \value{
 A data frame of datasets, formats, licences, source URLs and intended
-use. \code{ultrasound_downloads()} lists checksum-pinned sample downloads.
+use. \code{ultrasound_downloads()} lists reference download hashes. Dynamically
+repackaged archives are verified against every pinned member hash.
 }
 \description{
 Catalogue of ultrasound data sources and verified demonstration downloads
