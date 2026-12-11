@@ -1,0 +1,112 @@
+---
+title: "DICOM deep dive: calibration, colour, timing and disclosure"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{DICOM deep dive: calibration, colour, timing and disclosure}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>")
+library(sonographR)
+```
+
+## Coordinate contract
+
+`sono_image` stores row, column, frame, channel arrays. All pixels are display
+values scaled to 0 to 1 using the stored bit depth; there is no per-image
+min/max normalisation. Colour is RGB after decoding. The importer supports
+unsigned display data up to 16 bits and the documented `dicomr` codecs.
+Unsupported photometric interpretations or codecs fail explicitly.
+
+```{r coordinates}
+f <- system.file("extdata","synthetic-us.dcm",package="sonographR")
+regions <- ultrasound_regions(f)
+regions[,c("region","x0","y0","x1","y1","units_x","units_y","delta_x","delta_y")]
+x <- read_ultrasound(f)
+dim(x$pixels)
+x$bounds
+x$spacing_mm
+```
+
+DICOM region bounds are zero based. Public calipers and ROI constructors use
+one-based **x=column, y=row** pixel centres. The import step converts the bounds
+once. Spatial region deltas with units code 3 are centimetres per pixel and
+are multiplied by ten for millimetres. Area uses the product of x and y spacing,
+so anisotropy is preserved. Signed spectral deltas have different semantics.
+
+```{r caliper}
+measure_distance(x,c(1,1),c(8,6))
+sqrt((7*0.3)^2+(5*0.5)^2)
+```
+
+This distinction between pixel-centre distance and pixel area is intentional:
+an eight-pixel-wide ROI spans seven centre-to-centre intervals but includes
+eight whole pixel cells in an area calculation.
+
+## Ambiguous or absent calibration
+
+When multiple spatial regions exist, inspect them and select `region=...`.
+Only measurements inside that region are permitted. A missing calibration
+allows display-intensity summaries, but returns `NA` physical area and prevents
+physical calipers. Do not copy spacing from a different zoom setting.
+
+```{r manual}
+manual <- sono_image(matrix(0.4,10,20),spacing_mm=c(0.2,0.3),
+                     calibration="Independent phantom calibration at fixed acquisition settings")
+roi_metrics(manual,roi_rectangle(c(10,20),c(2,2,10,8)))
+```
+
+Manual calibration is a documented assertion by the analyst, not an automatic
+inference from image appearance. A screen ruler may be useful for calibration
+only after its units, placement, zoom and export transformation are verified.
+
+## Timing is not spacing
+
+```{r timing}
+subset_cine <- read_ultrasound(f,frames=c(1,3))
+subset_cine$provenance$frames
+subset_cine$times_s
+```
+
+Source timestamps are retained instead of renumbering selected frames into a
+new uniform cadence. Missing timing stays unknown. Display-rate metadata are
+used only with `allow_display_timing=TRUE`, and their origin is recorded in
+`x$provenance$timing_source`. They can describe playback rather than acquisition;
+inspect the source before deriving physiological rates. Cine order alone never
+establishes 3D geometry.
+
+## Spectral Doppler coordinates
+
+```{r spectral}
+spectral_region <- data.frame(units_x=4,units_y=7,delta_x=0.01,delta_y=-2,
+  ref_pixel_x0=0,ref_pixel_y0=30,ref_physical_x=0,ref_physical_y=0,
+  x0=0,x1=99,y0=0,y1=60)
+trace <- spectral_coordinates(spectral_region,rbind(c(1,31),c(21,11),c(41,26)))
+trace
+doppler_indices(trace$time_s,trace$velocity_cm_s,end_diastolic_cm_s=10)
+```
+
+The negative y delta maps upward screen positions to positive velocity. A
+reference pixel, physical reference value and correct units are all required.
+The sampled trace still needs correct envelope annotation, aliasing review,
+cardiac-cycle selection and angle correction as appropriate to the protocol.
+The package does not decode an arbitrary colour legend into velocity.
+
+## Disclosure review and resource limits
+
+```{r privacy}
+dicom_privacy_audit(f)
+```
+
+The audit lists risk categories without returning identifier values. It cannot
+establish that pixels are de-identified. Inspect all exported frames, nested
+private metadata, burned-in text and source permissions. Do not print a full
+clinical DICOM header into a public report.
+
+`max_samples` limits decoded samples, including colour channels, before pixel
+allocation. Select frames for large cines. Data may require several times their
+stored size in R memory. See the [DICOM US Region Calibration specification](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.5.5.html)
+and the [dicomr reference](https://CRAN.R-project.org/package=dicomr) for the
+underlying encoding and codec coverage.

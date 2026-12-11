@@ -1,0 +1,121 @@
+---
+title: "Analysis deep dive: cine, agreement and subject-grouped validation"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Analysis deep dive: cine, agreement and subject-grouped validation}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>",fig.width=7,fig.height=4.5)
+library(sonographR)
+```
+
+The examples here are synthetic. They show how to separate image measurements,
+participant-level analysis and model evaluation. These operations are useful
+across muscle, vascular, soft-tissue and contrast-enhanced ultrasound research;
+their clinical interpretation depends on a separately validated protocol.
+
+## Time-intensity analysis
+
+```{r tic, fig.cap="Synthetic display-intensity curve; shaded acquisition context is not converted into physical perfusion."}
+e <- sono_example("cine")
+curve <- time_intensity(e$image,e$roi)
+plot(curve$time_s,curve$intensity,type="b",pch=16,col="#247C8B",
+     xlab="Time (s)",ylab="Mean display intensity (0 to 1)")
+enhancement_summary(curve$time_s,curve$intensity,baseline=1:3)
+```
+
+The area under the curve is a trapezoidal integral of baseline-subtracted
+display intensity. It is not a calibrated blood-volume estimate. Acquisition
+gain, compression, attenuation, microbubble destruction, motion and ROI changes
+can alter the curve. Use the same reviewed tissue region across frames and
+retain the original acquisition timing. Apply registration outside this API if
+needed and document its effect on the ROI and intensities.
+
+## Cine-derived M-mode inspection
+
+```{r mmode, fig.cap="A column resliced through the synthetic cine; the vertical axis is depth from the calibrated region origin."}
+mm <- cine_mmode(e$image,column=40)
+image(mm$time_s,mm$depth_mm,t(mm$intensity),col=grDevices::gray.colors(100,start=0,end=1),
+      xlab="Time (s)",ylab="Depth from region origin (mm)",ylim=rev(range(mm$depth_mm)))
+```
+
+This reslice is limited by the cine frame rate. It does not recreate a scanner's
+high-rate native M-mode. For lung or vascular motion, report the column choice,
+view, acquisition quality and frame rate; do not infer a clinical finding from
+this display alone.
+
+## Agreement: paired readings are not correlations
+
+```{r agreement, fig.cap="Bland-Altman display for independently simulated subject pairs."}
+reference <- seq(8,20,length.out=20)
+measured <- reference + 0.4 + sin(seq_along(reference))*0.6
+agreement <- agreement_summary(reference,measured,sprintf("S%02d",1:20))
+agreement$summary
+plot(agreement$pairs$mean,agreement$pairs$difference,pch=19,col="#247C8B",
+     xlab="Mean of paired readings",ylab="Measurement minus reference")
+abline(h=agreement$summary$bias,col="#D76532",lwd=2)
+abline(h=unlist(agreement$summary[c("lower_loa","upper_loa")]),lty=2,col="#64748B")
+```
+
+These are descriptive limits of agreement using 1.96 standard deviations of
+paired differences. They are not confidence intervals. Check error spread and
+proportional bias; repeated readings within a person need a repeated-measures
+agreement design rather than pretending that every pair is independent.
+
+## Train a transparent baseline without participant leakage
+
+```{r train}
+data <- sono_example("classification")
+c(rows=nrow(data),subjects=length(unique(data$subject_id)))
+fit <- grouped_logistic_cv(data,predictors="signal",k=5,seed=2026)
+fit$folds
+fit$roc[c("auc","n_positive","n_negative","direction")]
+```
+
+Every person's rows stay in one held-out fold. The logistic model is refitted
+using only the other participants. The example uses an intentionally weak,
+synthetic signal and is not trained on compartment-syndrome patients.
+
+```{r roc, fig.cap="ROC from held-out predictions on synthetic observations; no clinical cutoff is selected."}
+roc <- fit$roc$curve
+plot(1-roc$specificity,roc$sensitivity,type="s",lwd=2,col="#247C8B",
+     xlab="False positive fraction",ylab="True positive fraction",xlim=c(0,1),ylim=c(0,1))
+abline(0,1,lty=2,col="#64748B")
+```
+
+The reported ROC uses observation-level held-out predictions. Repeated rows
+are still correlated. For participant-level claims, prespecify how predictions
+and reference labels are aggregated. For confidence intervals, resample entire
+participants and repeat all relevant training steps. The package does not
+attach a naive independent-frame confidence interval to this ROC.
+
+## What belongs inside a training fold
+
+Learn imputation values, scaling parameters, feature selection, segmentation
+thresholds and tuning decisions on training data only. Nested resampling is
+needed when choosing hyperparameters from validation performance. A later
+external cohort should remain untouched during this process. Keep modes,
+devices, operators and study sites in the audit so a split can test the intended
+generalisation question.
+
+The small logistic wrapper deliberately requires finite numeric predictors.
+It does not silently impute, optimise a threshold, rebalance rows, or replace a
+missing class. Record convergence warnings and assess separation. A successful
+fit is not evidence that the underlying study has enough independent subjects.
+
+## A reproducible analysis record
+
+```{r record}
+record <- list(package=as.character(packageVersion("sonographR")),
+  design="synthetic grouped logistic demonstration",seed=2026,
+  participants=length(unique(data$subject_id)),rows=nrow(data),
+  folds=fit$folds,auc=fit$roc$auc)
+record[c("package","design","seed","participants","rows","auc")]
+```
+
+For real work, also preserve source SHA-256, licence/consent context, calibration,
+annotation version, exclusions, processing settings, reference outcomes and
+software versions. Keep raw images immutable and regenerate results from code.

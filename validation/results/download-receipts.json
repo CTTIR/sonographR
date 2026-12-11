@@ -1,0 +1,252 @@
+[
+  {
+    "collection": "prostate",
+    "id": "Prostate-MRI-US-Biopsy-0001",
+    "url": "https://services.cancerimagingarchive.net/nbia-api/services/v1/getImage?SeriesInstanceUID=1.3.6.1.4.1.14519.5.2.1.120228593041312099989243504186355670737",
+    "license": "CC-BY-4.0",
+    "doi": "https://doi.org/10.7937/TCIA.2020.A61IOC1A",
+    "name": "Prostate-MRI-US-Biopsy-0001.zip",
+    "series": "1.3.6.1.4.1.14519.5.2.1.120228593041312099989243504186355670737",
+    "sha256": "7af0caa60f6b9a7d79acc934b0c2ca0ca70a850f3d4404d5749346c01e938870",
+    "bytes": 16060590,
+    "retrieved_utc": "2026-12-11T07:32:37.949866+00:00",
+    "files": [
+      {
+        "path": "prostate/Prostate-MRI-US-Biopsy-0001/LICENSE",
+        "bytes": 979,
+        "sha256": "27395cd331a5e099b0903a80932788e47ed3d700a599d89daf9066993ed85764"
+      },
+      {
+        "path": "prostate/Prostate-MRI-US-Biopsy-0001/00000001.dcm",
+        "bytes": 29421482,
+        "sha256": "4daaaa85983069707350f4d81129b3268c301e37ea7c8274385cc052e5bff210"
+      }
+    ]
+  },
+  {
+    "collection": "prostate",
+    "id": "Prostate-MRI-US-Biopsy-0002",
+    "url": "https://services.cancerimagingarchive.net/nbia-api/services/v1/getImage?SeriesInstanceUID=1.3.6.1.4.1.14519.5.2.1.200776032537717955457115457169439698734",
+    "license": "CC-BY-4.0",
+    "doi": "https://doi.org/10.7937/TCIA.2020.A61IOC1A",
+    "name": "Prostate-MRI-US-Biopsy-0002.zip",
+    "series": "1.3.6.1.4.1.14519.5.2.1.200776032537717955457115457169439698734",
+    "sha256": "640b56a551c7f214fd152eac836ae86ff0e3d8d3861772ba4088c6c82991661d",
+    "bytes": 14452655,
+    "retrieved_utc": "2026-12-11T07:32:43.554739+00:00",
+    "files": [
+      {
+        "path": "prostate/Prostate-MRI-US-Biopsy-0002/LICENSE",
+        "bytes": 979,
+        "sha256": "27395cd331a5e099b0903a80932788e47ed3d700a599d89daf9066993ed85764"
+      },
+      {
+        "path": "prostate/Prostate-MRI-US-Biopsy-0002/00000001.dcm",
+        "bytes": 29880320,
+        "sha256": "42bde30d26fcae4a47ce7351a501771ee935ff32f7ee0d70040ffd3ac4f167a0"
+      }
+    ]
+  },
+  {
+    "collection": "prostate",
+    "id": "Prostate-MRI-US-Biopsy-0003",
+    "url": "https://services.cancerimagingarchive.net/nbia-api/services/v1/getImage?SeriesInstanceUID=1.3.6.1.4.1.14519.5.2.1.93583854207202561233371443747689668016",
+    "license": "CC-BY-4.0",
+    "doi": "https://doi.org/10.7937/TCIA.2020.A61IOC1A",
+    "name": "Prostate-MRI-US-Biopsy-0003.zip",
+    "series": "1.3.6.1.4.1.14519.5.2.1.93583854207202561233371443747689668016",
+    "sha256": "b75f43ec2f47de784273c70fa61580efbb882fa433365e96b5e0b787112b9d59",
+    "bytes": 14377842,
+    "retrieved_utc": "2026-12-11T07:32:49.993519+00:00",
+    "files": [
+      {
+        "path": "prostate/Prostate-MRI-US-Biopsy-0003/LICENSE",
+        "bytes": 979,
+        "sha256": "27395cd331a5e099b0903a80932788e47ed3d700a599d89daf9066993ed85764"
+      },
+      {
+        "path": "prostate/Prostate-MRI-US-Biopsy-0003/00000001.dcm",
+        "bytes": 28128476,
+        "sha256": "d66918122a687930dca8f6315fff08cd846d45d15fcd9326a5afabac5cf86d4e"
+      }
+    ]
+  },
+  {
+    "collection": "liver",
+    "id": "LiverUS-107",
+    "url": "https://services.cancerimagingarchive.net/nbia-api/services/v1/getImage?SeriesInstanceUID=1.3.6.1.4.1.14519.5.2.1.1188.2803.156377778121234083968073390093",
+    "license": "CC-BY-4.0",
+    "doi": "https://doi.org/10.7937/TCIA.2021.v4z7-tc39",
+    "name": "LiverUS-107.zip",
+    "series": "1.3.6.1.4.1.14519.5.2.1.1188.2803.156377778121234083968073390093",
+    "sha256": "abf02257c0fe56107fc2eca91aa1fce1e8683ad82d4f57c207474ed0cfab145b",
+    "bytes": 64299395,
+    "retrieved_utc": "2026-12-11T07:33:02.970621+00:00",
+    "files": [
+      {
+        "path": "liver/LiverUS-107/00000003.dcm",
+        "bytes": 79732300,
+        "sha256": "dfd7ae72039dd2470345a9852d7c47b19d86b0336386d9f7049e152ee1688e84"
+      },
+      {
+        "path": "liver/LiverUS-107/LICENSE",
+        "bytes": 978,
+        "sha256": "1ac424e527cb595d4deb34e1f4e32e93842fa315fda53721b85b1eb5ae596264"
+      },
+      {
+        "path": "liver/LiverUS-107/00000002.dcm",
+        "bytes": 93400240,
+        "sha256": "ce13328068a173dc124ce82c59d2f4dc22c5553769392eb9dd77c1b3b895c1c6"
+      },
+      {
+        "path": "liver/LiverUS-107/00000001.dcm",
+        "bytes": 86566268,
+        "sha256": "d9de2bfe5b0bc78538dc8aa21598db987d0309157ed4f8cad9d43882f18129c8"
+      }
+    ]
+  },
+  {
+    "collection": "monai",
+    "id": "A10005_US_ABDOMEN_LIMITED_7123693425752901",
+    "url": "https://clinical-ultrasound-image-repository.s3.amazonaws.com/A10005_US_ABDOMEN_LIMITED_7123693425752901/images/dicom/A10005-1-10-737vhv.dcm",
+    "license": "CC-BY-NC-4.0",
+    "doi": "https://registry.opendata.aws/clinical-ultrasound-image-data/",
+    "name": "A10005-1-10-737vhv.dcm",
+    "sha256": "9b6cce767bbf018b74d46dc1006f46b7b6a827826f70f2073ec65f8d04e4514b",
+    "bytes": 788206,
+    "retrieved_utc": "2026-12-11T07:33:05.667368+00:00",
+    "files": []
+  },
+  {
+    "collection": "monai",
+    "id": "A10005_US_ABDOMEN_LIMITED_7123693425752901",
+    "url": "https://clinical-ultrasound-image-repository.s3.amazonaws.com/A10005_US_ABDOMEN_LIMITED_7123693425752901/images/dicom/A10005-1-12-w58331.dcm",
+    "license": "CC-BY-NC-4.0",
+    "doi": "https://registry.opendata.aws/clinical-ultrasound-image-data/",
+    "name": "A10005-1-12-w58331.dcm",
+    "sha256": "22ef7470dd2d0fe334cfcbc6137530136eb286cc0c52b9ab2264ee2bf7fd87ca",
+    "bytes": 788206,
+    "retrieved_utc": "2026-12-11T07:33:07.223393+00:00",
+    "files": []
+  },
+  {
+    "collection": "monai",
+    "id": "A10005_US_ABDOMEN_LIMITED_7123693425752901",
+    "url": "https://clinical-ultrasound-image-repository.s3.amazonaws.com/A10005_US_ABDOMEN_LIMITED_7123693425752901/images/dicom/A10005-1-13-1y5pynk.dcm",
+    "license": "CC-BY-NC-4.0",
+    "doi": "https://registry.opendata.aws/clinical-ultrasound-image-data/",
+    "name": "A10005-1-13-1y5pynk.dcm",
+    "sha256": "c288427f57a49092712371631849723d2cb21167f8e90241786d7ac65b57d9fa",
+    "bytes": 788206,
+    "retrieved_utc": "2026-12-11T07:33:08.706599+00:00",
+    "files": []
+  },
+  {
+    "collection": "monai",
+    "id": "A10005_US_ABDOMEN_LIMITED_7123693425752901",
+    "url": "https://clinical-ultrasound-image-repository.s3.amazonaws.com/A10005_US_ABDOMEN_LIMITED_7123693425752901/images/dicom/A10005-1-14-1ya401o.dcm",
+    "license": "CC-BY-NC-4.0",
+    "doi": "https://registry.opendata.aws/clinical-ultrasound-image-data/",
+    "name": "A10005-1-14-1ya401o.dcm",
+    "sha256": "61351525551a173a73bcfa6a03bd5da8cc897fdc46f916ff7a9283c4f83179af",
+    "bytes": 788206,
+    "retrieved_utc": "2026-12-11T07:33:10.309165+00:00",
+    "files": []
+  },
+  {
+    "collection": "monai",
+    "id": "A10026_US_RETROPERITONEAL_COMPLETE__2901241556535691",
+    "url": "https://clinical-ultrasound-image-repository.s3.amazonaws.com/A10026_US_RETROPERITONEAL_COMPLETE__2901241556535691/images/dicom/A10026-1-10-1qohwr3.dcm",
+    "license": "CC-BY-NC-4.0",
+    "doi": "https://registry.opendata.aws/clinical-ultrasound-image-data/",
+    "name": "A10026-1-10-1qohwr3.dcm",
+    "sha256": "2c05bd5232fa76694c38a7cc5f8f297284bbc7539d41f95724538766fbc3ba90",
+    "bytes": 788268,
+    "retrieved_utc": "2026-12-11T07:33:11.888173+00:00",
+    "files": []
+  },
+  {
+    "collection": "monai",
+    "id": "A10026_US_RETROPERITONEAL_COMPLETE__2901241556535691",
+    "url": "https://clinical-ultrasound-image-repository.s3.amazonaws.com/A10026_US_RETROPERITONEAL_COMPLETE__2901241556535691/images/dicom/A10026-1-11-169ibtr.dcm",
+    "license": "CC-BY-NC-4.0",
+    "doi": "https://registry.opendata.aws/clinical-ultrasound-image-data/",
+    "name": "A10026-1-11-169ibtr.dcm",
+    "sha256": "35c3875e74ebfcdea435a7fda59d5c31398b10a23d700168ba4e6c3a0bd64baf",
+    "bytes": 788268,
+    "retrieved_utc": "2026-12-11T07:33:13.466972+00:00",
+    "files": []
+  },
+  {
+    "collection": "monai",
+    "id": "A10026_US_RETROPERITONEAL_COMPLETE__2901241556535691",
+    "url": "https://clinical-ultrasound-image-repository.s3.amazonaws.com/A10026_US_RETROPERITONEAL_COMPLETE__2901241556535691/images/dicom/A10026-1-12-1cb6x2n.dcm",
+    "license": "CC-BY-NC-4.0",
+    "doi": "https://registry.opendata.aws/clinical-ultrasound-image-data/",
+    "name": "A10026-1-12-1cb6x2n.dcm",
+    "sha256": "2e588b5f314df0a1e190b222a50cab6997c633d76a015c3da7c034c79c420cf5",
+    "bytes": 2361134,
+    "retrieved_utc": "2026-12-11T07:33:15.285070+00:00",
+    "files": []
+  },
+  {
+    "collection": "monai",
+    "id": "A10026_US_RETROPERITONEAL_COMPLETE__2901241556535691",
+    "url": "https://clinical-ultrasound-image-repository.s3.amazonaws.com/A10026_US_RETROPERITONEAL_COMPLETE__2901241556535691/images/dicom/A10026-1-13-tvhugz.dcm",
+    "license": "CC-BY-NC-4.0",
+    "doi": "https://registry.opendata.aws/clinical-ultrasound-image-data/",
+    "name": "A10026-1-13-tvhugz.dcm",
+    "sha256": "f625f5e6a09efff22957dea8928761d638daf3b7fedc993a0e9cda19d56b9c0e",
+    "bytes": 2361134,
+    "retrieved_utc": "2026-12-11T07:33:17.048168+00:00",
+    "files": []
+  },
+  {
+    "collection": "monai",
+    "id": "A10040_US_RIGHT_UPPER_QUADRANT_RUQ__2080701385608524",
+    "url": "https://clinical-ultrasound-image-repository.s3.amazonaws.com/A10040_US_RIGHT_UPPER_QUADRANT_RUQ__2080701385608524/images/dicom/A10040-1-10-12nfydh.dcm",
+    "license": "CC-BY-NC-4.0",
+    "doi": "https://registry.opendata.aws/clinical-ultrasound-image-data/",
+    "name": "A10040-1-10-12nfydh.dcm",
+    "sha256": "db2908ab1cf99d5909c6b7fbc4a205f8647a392b08bfbd238d097f20c8be9a31",
+    "bytes": 788254,
+    "retrieved_utc": "2026-12-11T07:33:18.648402+00:00",
+    "files": []
+  },
+  {
+    "collection": "monai",
+    "id": "A10040_US_RIGHT_UPPER_QUADRANT_RUQ__2080701385608524",
+    "url": "https://clinical-ultrasound-image-repository.s3.amazonaws.com/A10040_US_RIGHT_UPPER_QUADRANT_RUQ__2080701385608524/images/dicom/A10040-1-11-1q5yxlb.dcm",
+    "license": "CC-BY-NC-4.0",
+    "doi": "https://registry.opendata.aws/clinical-ultrasound-image-data/",
+    "name": "A10040-1-11-1q5yxlb.dcm",
+    "sha256": "9765f1c9eb2e21ea90e32b33679ec5a33105e81c1db151e1fa0f6e374392e8e3",
+    "bytes": 788254,
+    "retrieved_utc": "2026-12-11T07:33:20.049616+00:00",
+    "files": []
+  },
+  {
+    "collection": "monai",
+    "id": "A10040_US_RIGHT_UPPER_QUADRANT_RUQ__2080701385608524",
+    "url": "https://clinical-ultrasound-image-repository.s3.amazonaws.com/A10040_US_RIGHT_UPPER_QUADRANT_RUQ__2080701385608524/images/dicom/A10040-1-12-hrfl57.dcm",
+    "license": "CC-BY-NC-4.0",
+    "doi": "https://registry.opendata.aws/clinical-ultrasound-image-data/",
+    "name": "A10040-1-12-hrfl57.dcm",
+    "sha256": "cd622774f9fa92b48a7c4c7d75143c70760a024aff9aa3869ba89b0797a3dd18",
+    "bytes": 788254,
+    "retrieved_utc": "2026-12-11T07:33:21.616462+00:00",
+    "files": []
+  },
+  {
+    "collection": "monai",
+    "id": "A10040_US_RIGHT_UPPER_QUADRANT_RUQ__2080701385608524",
+    "url": "https://clinical-ultrasound-image-repository.s3.amazonaws.com/A10040_US_RIGHT_UPPER_QUADRANT_RUQ__2080701385608524/images/dicom/A10040-1-13-1jb2snw.dcm",
+    "license": "CC-BY-NC-4.0",
+    "doi": "https://registry.opendata.aws/clinical-ultrasound-image-data/",
+    "name": "A10040-1-13-1jb2snw.dcm",
+    "sha256": "7d52b60f78fab4ae54c54198509e3e295118ac54858c5c83f5e0536cfbd9de56",
+    "bytes": 788254,
+    "retrieved_utc": "2026-12-11T07:33:23.052362+00:00",
+    "files": []
+  }
+]

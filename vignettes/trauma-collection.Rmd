@@ -1,0 +1,81 @@
+---
+title: "Collection protocols across trauma sonography"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Collection protocols across trauma sonography}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>")
+library(sonographR)
+```
+
+The package's collection schema applies to multiple ultrasound research
+questions. A registry links acquisition settings, reviewed image quality and
+findings without turning missing images into negative outcomes.
+
+## A complete examination record
+
+```{r create}
+make_row <- function(id,window,side,quality,finding) {
+  row <- lapply(acquisition_template(),function(x) if(is.numeric(x)) NA_real_ else "")
+  row$acquisition_id <- id; row$subject_id <- "DEMO-01"; row$visit_id <- "initial"
+  row$anatomy <- "trauma survey"; row$operator_id <- "OP-01"; row$mode <- "B"
+  row$window <- window; row$side <- side; row$quality <- quality; row$finding <- finding
+  row$phase <- "spontaneous breathing"; row$reference_status <- "pending"
+  as.data.frame(row,stringsAsFactors=FALSE)
+}
+registry <- rbind(
+  make_row("A1","RUQ","right","adequate","negative"),
+  make_row("A2","LUQ","left","limited","indeterminate"),
+  make_row("A3","pelvis","midline","adequate","negative"),
+  make_row("A4","cardiac","midline","uninterpretable","indeterminate"))
+validate_acquisitions(registry)
+efast_completeness(registry,c("RUQ","LUQ","pelvis","cardiac","lung_right","lung_left"))
+```
+
+This is a fictional data-entry demonstration, not a recommended clinical
+protocol. Supply the expected views from the actual study protocol. Limited
+and absent views require review. The function reports each window separately;
+it does not issue a global negative eFAST interpretation.
+
+## Muscle, tendon and haematoma research
+
+Record anatomical level, posture, side, probe pressure, orientation and time
+from injury or intervention. Use calibrated calipers and ROI area from a
+reviewed mask. Quantitative echogenicity should compare compatible devices and
+settings, with reference calibration where required. A grayscale threshold is
+not a validated tissue classifier. Fascicle and tendon measurements also
+depend on the acquisition plane and anisotropy.
+
+## Vascular and microvascular research
+
+Keep colour, power, spectral and monochrome microvascular modes distinct.
+Record pulse repetition frequency, wall filter, gain, angle correction and
+cardiac phase. `spectral_coordinates()` converts a correctly annotated spectral
+trace only when its DICOM calibration is complete; `doppler_indices()` consumes
+measured velocities and an explicitly selected end-diastolic value.
+
+## Lung and abdominal cine
+
+Record the window, respiratory phase, probe type, depth, patient position and
+quality. Review native cine before using `cine_mmode()` for a display reslice.
+Time-intensity analysis can support contrast research but does not estimate
+tissue perfusion from arbitrary compressed screenshots. A reference diagnosis
+must be recorded independently of the image-derived measurement.
+
+## Research export
+
+```{r export}
+file <- tempfile(fileext=".csv")
+paths <- write_acquisitions(registry,file)
+basename(paths)
+unlink(paths)
+```
+
+The adjacent dictionary preserves field meanings. Retain the source image hash
+and annotation version when linking measurements. De-identification, consent,
+ethics approval and clinical interpretation remain part of the owning study;
+the package does not infer them from an acquisition sheet.

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite sonographR and the original datasets used in your analysis."
+title: "sonographR: Calibrated Ultrasound Analysis and Reconstruction for Research"
+type: software
+authors:
+  - family-names: Heller
+    given-names: R.
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/CTTIR/sonographR"
+url: "https://cttir.github.io/sonographR/"

@@ -1,0 +1,10 @@
+Package code, documentation and synthetic examples: Copyright 2026 R. Heller.
+MIT licence; see LICENSE.
+
+inst/extdata/synthetic-us.dcm is independently constructed from analytic
+pixel values by data-raw/make_fixture.R. It contains no patient data.
+
+Dataset catalogue and download manifest are factual source records. External
+datasets retain their own licences. They are not bundled in the source package.
+The documentation identifies any real-data figure, its original source,
+licence and processing. The source code licence does not relicense those images.

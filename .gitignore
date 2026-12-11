@@ -1,0 +1,10 @@
+.Rhistory
+.RData
+.Rproj.user/
+*.tar.gz
+*.Rcheck/
+docs/
+_site/
+*.html
+data-raw/downloads/
+validation/raw/
