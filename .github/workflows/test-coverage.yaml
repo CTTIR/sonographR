@@ -1,0 +1,15 @@
+name: test-coverage
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-coverage:
+    uses: CTTIR/.github/.github/workflows/test-coverage.yaml@main
+    with:
+      floor: 85
+    secrets: inherit
