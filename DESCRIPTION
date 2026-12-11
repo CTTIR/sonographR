@@ -1,0 +1,40 @@
+Package: sonographR
+Title: Calibrated Ultrasound Analysis and Reconstruction for Research
+Version: 0.1.0
+Authors@R: person("R.", "Heller", role = c("aut", "cre", "cph"),
+    email = "raban.heller@uni-ulm.de")
+Description: Collects ultrasound acquisition records and supports calibrated
+    image measurements, Doppler signal-area analysis, time-intensity curves,
+    repeated-measures summaries and subject-grouped validation. Reads DICOM
+    (Digital Imaging and Communications in Medicine) ultrasound through
+    'dicomr', preserves regional calibration, and reconstructs volumes from
+    spatially calibrated planes. Provides reproducible research examples,
+    volume export and two- and three-dimensional visualisation for trauma
+    and orthopaedic imaging research. Does not provide clinical diagnosis.
+License: MIT + file LICENSE
+URL: https://github.com/CTTIR/sonographR, https://cttir.github.io/sonographR/
+BugReports: https://github.com/CTTIR/sonographR/issues
+Encoding: UTF-8
+Language: en-GB
+Depends: R (>= 4.1.0)
+Imports:
+    dicomr (>= 0.1.0),
+    digest,
+    graphics,
+    grDevices,
+    stats,
+    utils
+Suggests:
+    covr,
+    jsonlite,
+    knitr,
+    pkgdown,
+    png,
+    rgl,
+    rmarkdown,
+    testthat (>= 3.1.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/Needs/website: CTTIR/themakR
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.0.0

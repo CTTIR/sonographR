@@ -1,0 +1,8 @@
+id,title,format,license,source,intended_use
+prostate,Prostate-MRI-US-Biopsy,DICOM,CC-BY-4.0,https://doi.org/10.7937/TCIA.2020.A61IOC1A,Vendor 3D geometry interoperability; not trauma validation
+liver,B-mode-and-CEUS-Liver,DICOM,CC-BY-4.0,https://doi.org/10.7937/TCIA.2021.v4z7-tc39,Colour cine and time-intensity interoperability
+monai,Clinical Ultrasound Image Repository,DICOM,CC-BY-NC-4.0,https://registry.opendata.aws/clinical-ultrasound-image-data/,Academic-use abdominal image calibration
+muscle,Transverse musculoskeletal ultrasound,Images and masks,CC-BY-4.0,https://doi.org/10.17632/3jykz7wz8d.1,External muscle ROI benchmark; calibration required
+bones,UltraBones100k,Images poses and labels,CC-BY-4.0,https://huggingface.co/datasets/luohwu/UltraBones100k,External orthopaedic reconstruction benchmark
+freehand,Trackerless freehand validation,HDF5,CC-BY-NC-SA-4.0 plus scope statement,https://doi.org/10.5281/zenodo.12752246,Candidate only; review challenge-specific usage terms
+rf,Open-H-RF,Raw channel data,CC-BY-4.0,https://open-h.github.io/Open-H-RF/,Future RF interoperability; outside exported-image API

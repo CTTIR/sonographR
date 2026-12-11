@@ -1,0 +1,16 @@
+^\.github$
+^\.gitignore$
+^\.Rbuildignore$
+^design$
+^validation$
+^data-raw$
+^pkgdown$
+^_pkgdown\.yml$
+^repo\.yml$
+^README\.md$
+^LICENSE\.md$
+^cran-comments\.md$
+^CITATION\.cff$
+^.*\.Rproj$
+^docs$
+^_site$

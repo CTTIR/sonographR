@@ -1,0 +1,127 @@
+---
+title: "Getting started: from acquisition to measurement"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started: from acquisition to measurement}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE, comment="#>", fig.width=7, fig.height=4.5)
+library(sonographR)
+```
+
+`sonographR` connects ultrasound collection, calibrated measurement, analysis
+and visualisation. All examples in this vignette are synthetic and run offline.
+The package provides research measurements, not clinical diagnoses.
+
+## Install and choose a workflow
+
+```{r install, eval=FALSE}
+install.packages("sonographR", repos=c("https://cttir.r-universe.dev",
+                                     "https://cloud.r-project.org"))
+# Development source: pak::pak("CTTIR/sonographR")
+```
+
+The core functions run in R without Python or a GPU. DICOM decoding uses
+`dicomr`; installing that dependency from source requires its documented
+libjpeg and zlib development libraries. Interactive 3D additionally uses `rgl`.
+
+## Collect acquisition context
+
+Begin with a typed collection sheet. Each acquisition has a unique key and a
+pseudonymous participant identifier. Record settings rather than relying on
+filenames or a single assumption about an entire study.
+
+```{r dictionary}
+head(acquisition_dictionary(), 10)
+sheet <- acquisition_template()
+validate_acquisitions(sheet)
+```
+
+```{r export-sheet, eval=FALSE}
+write_acquisitions(sheet, "acquisitions.csv")
+```
+
+Record device-specific gain, frequency, depth, pulse repetition frequency,
+wall filter, operator, view, side and acquisition phase. A missing setting is
+`NA`, not zero. An uninterpretable acquisition is not a negative finding.
+`efast_completeness()` reports missing or discordant protocol windows without
+inventing a combined diagnostic result.
+
+## Import and inspect calibration
+
+```{r import}
+file <- system.file("extdata", "synthetic-us.dcm", package="sonographR")
+ultrasound_regions(file)
+x <- read_ultrasound(file)
+x
+x$provenance[c("frames", "transfer_syntax", "intensity")]
+```
+
+Pixel arrays always have dimensions **row, column, frame, channel**. A spatial
+region supplies x/y millimetres per pixel. Multiple eligible regions require
+an explicit `region=` argument. Pixels outside that region remain viewable,
+but cannot silently enter a physical measurement. Frame numbers are one based;
+source times remain in seconds even when only selected frames are read.
+
+## Measure and visualise a reviewed ROI
+
+```{r roi, fig.cap="Synthetic colour Doppler phantom. The green contour is the analysis ROI."}
+e <- sono_example("doppler")
+plot_sono(e$image, roi=e$roi, main="Synthetic Doppler: review the ROI")
+roi_metrics(e$image, e$roi)
+measure_distance(e$image, from=c(20,30), to=c(40,30))
+```
+
+Calipers use **x=column, y=row**, with one-based pixel centres. Area counts
+whole pixels. Grayscale summaries describe displayed intensity; gain and
+compression prevent interpreting them as scanner-independent tissue properties.
+
+```{r signal}
+signal <- colour_signal(e$image, e$roi, saturation=0.3, value=0.15)
+signal_fraction(signal, e$roi)
+segmentation_overlap(e$signal, signal)
+```
+
+The signal fraction is `100 * signal_pixels / valid_roi_pixels`. Colour legends,
+annotations and motion artefacts must be excluded before measurement. Review
+the threshold-derived mask against a reference annotation. Monochrome
+microvascular modes require an independent signal mask.
+
+## Keep participants as the analysis unit
+
+```{r repeats}
+observations <- sono_example("study")
+summary <- aggregate_repeats(observations)
+head(summary)
+```
+
+This example averages technical repeats within participant, stage and mode.
+It does not treat frames as independent people. See the compartment-perfusion
+vignette for paired changes and the deep dive for grouped validation.
+
+## Reconstruct only with spatial geometry
+
+```{r reconstruction, fig.width=8, fig.height=3.5}
+sweep <- sono_example("sweep")
+volume <- reconstruct_volume(sweep$image, sweep$poses, c(1,1,1))
+volume
+plot_volume(volume, main="Synthetic spatial sweep reconstructed in R")
+```
+
+A time sequence alone is insufficient. Here every frame has a known
+image-to-world pose. Unobserved voxels remain `NA`, and `volume$weights` records
+coverage. The reconstruction vignette develops geometry, 3D display and export.
+
+## Use external datasets deliberately
+
+```{r catalogue}
+ultrasound_datasets()[, c("id","format","license")]
+```
+
+Downloads are explicit, checksum verified, and never run during installation,
+examples or CRAN checks. External licences remain in force. Raw patient data
+should stay in approved research storage; `dicom_privacy_audit()` is an
+inspection aid and cannot certify de-identification or remove burned-in labels.

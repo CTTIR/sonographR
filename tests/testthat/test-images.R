@@ -1,0 +1,75 @@
+test_that("asymmetric synthetic DICOM preserves every pixel, axis and timestamp", {
+  f<-system.file("extdata","synthetic-us.dcm",package="sonographR")
+  x<-read_ultrasound(f)
+  expected<-aperm(array(0:143,c(3,6,8)),c(2,3,1))/255
+  expect_equal(dim(x$pixels),c(6L,8L,3L,1L))
+  expect_equal(as.vector(x$pixels),as.vector(expected))
+  expect_equal(x$spacing_mm,c(0.3,0.5))
+  expect_equal(x$times_s,c(0,0.04,0.08))
+  expect_equal(x$bounds,c(1,1,8,6))
+  y<-read_ultrasound(f,frames=c(1,3))
+  expect_equal(y$times_s,c(0,0.08))
+  expect_equal(y$pixels[,,2,1],x$pixels[,,3,1])
+  expect_error(read_ultrasound(f,max_samples=10),"max_samples")
+  expect_error(read_ultrasound(f,frames=c(2,1)),"increasing")
+  expect_error(read_ultrasound(f,frames=c(1,1)),"unique")
+  expect_error(read_ultrasound(f,frames=4),"source")
+  expect_output(print(x),"Ultrasound")
+})
+
+test_that("mixed and ambiguous regions cannot silently calibrate a measurement", {
+  f<-system.file("extdata","synthetic-us.dcm",package="sonographR")
+  ds<-dicomr::read_dicom(f)
+  reg<-ds$SequenceOfUltrasoundRegions[[1]]
+  ds$SequenceOfUltrasoundRegions<-list(reg,reg)
+  tmp<-tempfile(fileext=".dcm");on.exit(unlink(tmp))
+  dicomr::write_dicom(ds,tmp)
+  expect_error(read_ultrasound(tmp),"Multiple spatial")
+  expect_equal(read_ultrasound(tmp,region=2)$spacing_mm,c(0.3,0.5))
+  reg$PhysicalUnitsXDirection<-4L
+  ds$SequenceOfUltrasoundRegions<-list(reg)
+  dicomr::write_dicom(ds,tmp)
+  expect_null(read_ultrasound(tmp)$spacing_mm)
+  expect_error(read_ultrasound(tmp,region=1),"not calibrated")
+  ds$FrameTime<-NULL
+  dicomr::write_dicom(ds,tmp)
+  expect_null(read_ultrasound(tmp)$times_s)
+  ds$Modality<-"CT";dicomr::write_dicom(ds,tmp)
+  expect_error(read_ultrasound(tmp),"Modality")
+})
+
+test_that("image constructors reject ambiguous inputs and preserve RGB", {
+  expect_error(sono_image(matrix(2,2,2)),"0,1")
+  expect_error(sono_image(matrix(NA_real_,2,2)),"finite")
+  expect_error(sono_image(matrix(0,2,2),c(1,1)),"calibration")
+  expect_error(sono_image(array(0,c(2,2,2)),times_s=c(1,1)),"increasing")
+  expect_error(sono_image(matrix(0,2,2),bounds=c(0,1,2,2)),"bounds")
+  x<-sono_image(array(c(1,0,0),c(1,1,1,3)))
+  expect_equal(as.numeric(sono_frame(x)),0.2126)
+  expect_equal(dim(sono_frame(x,grayscale=FALSE)),c(1L,1L,3L))
+  expect_error(sono_frame(x,frame=2),"frame")
+  expect_error(sono_frame(x,grayscale=NA),"TRUE")
+})
+
+test_that("calibration is bounded and physical geometry handles anisotropy", {
+  x<-sono_image(matrix(0,10,20),c(2,3),calibration="known",bounds=c(3,2,18,9))
+  expect_equal(measure_distance(x,c(3,2),c(6,6)),sqrt(6^2+12^2))
+  expect_equal(measure_angle(x,c(4,2),c(3,2),c(3,4)),90)
+  expect_error(measure_distance(x,c(2,2),c(4,4)),"outside")
+  expect_error(measure_angle(x,c(3,2),c(3,2),c(4,4)),"nonzero")
+  m<-roi_rectangle(c(10,20),c(3,2,5,4))
+  expect_equal(roi_metrics(x,m)$area_mm2,54)
+  expect_error(roi_metrics(x,matrix(TRUE,10,20)),"outside")
+  expect_true(is.na(roi_metrics(sono_image(matrix(0,10,20)),m)$area_mm2))
+  expect_error(measure_distance(sono_image(matrix(0,10,20)),c(1,1),c(2,2)),"calibration")
+})
+
+test_that("privacy audit does not return identifying values", {
+  f<-system.file("extdata","synthetic-us.dcm",package="sonographR")
+  ds<-dicomr::read_dicom(f);ds$PatientName<-"NOT_FOR_PUBLIC_OUTPUT"
+  tmp<-tempfile(fileext=".dcm");on.exit(unlink(tmp));dicomr::write_dicom(ds,tmp)
+  audit<-dicom_privacy_audit(tmp)
+  expect_true(audit$present[audit$risk=="PatientName"])
+  expect_false(any(grepl("NOT_FOR_PUBLIC_OUTPUT",unlist(audit))))
+  expect_true(audit$present[audit$risk=="VisualReview"])
+})
