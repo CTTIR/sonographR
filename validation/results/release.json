@@ -1,0 +1,37 @@
+{
+  "package": "sonographR",
+  "version": "0.1.0",
+  "review_date": "2026-12-11",
+  "source_commit": "1708d53f9966e364512420d594691f4422d15240",
+  "source_archive_sha256": "fdef1645f47fcaea186368f93e4f788973be405732809b8932eb8208bb213191",
+  "source_archive_bytes": 207102,
+  "r_cmd_check": {
+    "errors": 0,
+    "warnings": 0,
+    "notes": [
+      "New submission"
+    ],
+    "manual": true,
+    "r": "4.6.1",
+    "platform": "Ubuntu 26.04"
+  },
+  "tests": {
+    "expectations": 171,
+    "failures": 0,
+    "warnings": 0,
+    "skipped": 0,
+    "line_coverage_percent": 87.97,
+    "ci_floor_percent": 85
+  },
+  "external_dicom": {
+    "files": 18,
+    "decoded_samples": 359697212,
+    "all_pixels_equal": true,
+    "all_geometry_equal": true,
+    "all_timing_equal": true
+  },
+  "ci_check_url": "https://github.com/CTTIR/sonographR/actions/runs/48741486864",
+  "documentation_url": "https://cttir.github.io/sonographR/",
+  "cran_submitted": false,
+  "clinical_validation": false
+}

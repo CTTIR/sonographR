@@ -60,3 +60,33 @@ Current platform checks are visible in
 [GitHub Actions](https://github.com/CTTIR/sonographR/actions/workflows/R-CMD-check.yaml).
 The release record below is updated after the final source and documentation
 checks. CRAN readiness is not CRAN acceptance; no submission is automated.
+
+## Version 0.1.0 qualification, 11 December 2026
+
+- Source package built successfully, approximately 203 KiB, containing six
+  rendered vignettes and only a synthetic DICOM fixture.
+- Full local `R CMD check --as-cran` on Ubuntu 26.04 / R 4.6.1: **0 errors,
+  0 warnings, 1 NOTE (new submission)**. PDF and HTML manuals, examples, tests,
+  rebuilt vignettes and incoming URLs passed.
+- **171 expectations**, no failed tests, warnings or skipped tests.
+- **87.97% test-only line coverage**; the shared suite CI enforces an absolute
+  85% floor. Per-line details are in `results/coverage-by-line.csv`.
+- Linux release/devel/oldrel-1/oldrel-3, Windows release and macOS release all
+  passed for source commit `1708d53f9966e364512420d594691f4422d15240`:
+  [six-platform check](https://github.com/CTTIR/sonographR/actions/runs/48741486864).
+- The [documentation deployment](https://github.com/CTTIR/sonographR/actions/runs/48741486327)
+  passed. Rendered local links, anchors and assets passed inspection; the live
+  tutorial, real-data figures and interactive widget assets returned HTTP 200.
+  Static figures were visually reviewed. The browser host was unavailable for
+  a live interactive rotation test; widget construction and serialization ran
+  during both local and hosted documentation builds.
+- All 16 original download files passed the package download API's cached
+  checksum verification; raw originals are preserved separately from Git.
+- CTTIR's website deployment passed with the DICOM Imaging entry. R-universe
+  registration and sonographR's upstream identity check passed. The broader
+  registry's upstream job reports failures in four pre-existing entries, and
+  hosted R-universe availability remains an asynchronous external step.
+
+See `results/release.json` for the source artifact hash and check references.
+CRAN has not reviewed or accepted this release, and none of these checks
+establish clinical diagnostic accuracy.
