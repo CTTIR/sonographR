@@ -15,5 +15,5 @@
 ^docs$
 ^_site$
 ^man/figures$
-^vignettes/articles$
+^vignettes/open-data-validation\.Rmd$
 ^CONTRIBUTING\.md$

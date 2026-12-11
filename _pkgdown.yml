@@ -16,7 +16,7 @@ articles:
       - dicom-calibration
       - deep-dive
       - reconstruction
-      - articles/open-data-validation
+      - open-data-validation
 reference:
   - title: Collection and provenance
     contents:
