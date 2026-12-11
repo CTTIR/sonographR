@@ -1,4 +1,4 @@
-# sonographR <img src="man/figures/logo-with-name.png" align="right" width="155" alt="sonographR hex logo" />
+# sonographR <picture class="cttir-readme-logo"><source class="cttir-logo-dark-source" media="(prefers-color-scheme: dark)" srcset="man/figures/logo-with-name-dark.png" /><img src="man/figures/logo-with-name.png" align="right" alt="sonographR hex logo" width="120" height="139" /></picture>
 
 **Calibrated ultrasound research, from acquisition records to 3D reconstruction.**
 
