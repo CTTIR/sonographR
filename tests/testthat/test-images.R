@@ -34,8 +34,30 @@ test_that("mixed and ambiguous regions cannot silently calibrate a measurement",
   ds$FrameTime<-NULL
   dicomr::write_dicom(ds,tmp)
   expect_null(read_ultrasound(tmp)$times_s)
+  ds$RecommendedDisplayFrameRate<-25L;dicomr::write_dicom(ds,tmp)
+  expect_null(read_ultrasound(tmp)$times_s)
+  expect_equal(read_ultrasound(tmp,allow_display_timing=TRUE)$times_s,c(0,0.04,0.08))
+  expect_equal(read_ultrasound(tmp,allow_display_timing=TRUE)$provenance$timing_source,"RecommendedDisplayFrameRate")
+  ds$FrameTimeVector<-c(0,30,50);dicomr::write_dicom(ds,tmp)
+  expect_equal(read_ultrasound(tmp)$times_s,c(0,0.03,0.08))
+  ds$FrameTimeVector<-c(0,-1,50);dicomr::write_dicom(ds,tmp)
+  expect_error(read_ultrasound(tmp),"increments")
   ds$Modality<-"CT";dicomr::write_dicom(ds,tmp)
   expect_error(read_ultrasound(tmp),"Modality")
+})
+
+test_that("cropping preserves spacing, source offsets and selected pixels", {
+  e<-sono_example("doppler")$image
+  crop<-crop_ultrasound(e,c(12,24,68,54))
+  expect_equal(dim(crop$pixels),c(31,57,1,3))
+  expect_equal(crop$spacing_mm,e$spacing_mm)
+  expect_equal(crop$pixels,e$pixels[24:54,12:68,,,drop=FALSE])
+  expect_equal(crop$provenance$crop_offset_xy,c(11,23))
+  nested<-crop_ultrasound(crop,c(2,2,10,10))
+  expect_equal(nested$provenance$crop_offset_xy,c(12,24))
+  expect_equal(measure_distance(nested,c(1,1),c(2,1)),0.3)
+  e$bounds<-c(5,5,70,60)
+  expect_error(crop_ultrasound(e,c(1,1,10,10)),"outside")
 })
 
 test_that("image constructors reject ambiguous inputs and preserve RGB", {

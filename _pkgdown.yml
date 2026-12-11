@@ -1,0 +1,77 @@
+url: https://cttir.github.io/sonographR/
+template:
+  package: themakR
+development:
+  mode: auto
+articles:
+  - title: Start here
+    navbar: ~
+    contents:
+      - getting-started
+  - title: Workflows and deep dives
+    navbar: Workflows
+    contents:
+      - compartment-perfusion
+      - trauma-collection
+      - dicom-calibration
+      - deep-dive
+      - reconstruction
+      - articles/open-data-validation
+reference:
+  - title: Collection and provenance
+    contents:
+      - acquisition_dictionary
+      - validate_acquisitions
+      - write_acquisitions
+      - efast_completeness
+      - ultrasound_datasets
+      - download_ultrasound
+  - title: Images and calibration
+    contents:
+      - sono_image
+      - sono_frame
+      - crop_ultrasound
+      - read_ultrasound
+      - dicom_privacy_audit
+      - spectral_coordinates
+  - title: ROI and Doppler measurements
+    contents:
+      - roi_rectangle
+      - measure_distance
+      - roi_metrics
+      - segmentation_overlap
+      - colour_signal
+      - signal_fraction
+      - doppler_indices
+      - time_intensity
+      - enhancement_summary
+      - cine_mmode
+  - title: Repeated measurements and validation
+    contents:
+      - aggregate_repeats
+      - paired_change
+      - agreement_summary
+      - grouped_folds
+      - roc_summary
+      - grouped_logistic_cv
+  - title: Volumes and reconstruction
+    contents:
+      - sono_volume
+      - parallel_poses
+      - reconstruct_volume
+      - read_artemis_volume
+      - voxel_to_world
+      - downsample_volume
+      - write_sono_nrrd
+  - title: Visualisation and surfaces
+    contents:
+      - plot_sono
+      - plot_volume
+      - surface_mesh
+      - plot_surface
+      - view_surface
+      - write_sono_ply
+  - title: Teaching
+    contents:
+      - sono_example
+      - sonographR-package

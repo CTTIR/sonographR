@@ -45,3 +45,13 @@ test_that("agreement requires independent subject pairs", {
   expect_equal(a$summary$upper_loa,2)
   expect_error(agreement_summary(1:5,1:5,rep("A",5)),"independent")
 })
+
+
+test_that("punctuation in grouping keys cannot merge distinct participants", {
+  d <- data.frame(subject_id=c("a.b","a","a.b"),stage=c("c","b.c","c"),
+                  mode="power",value=c(1,9,3))
+  z <- aggregate_repeats(d)
+  expect_equal(nrow(z),2)
+  expect_equal(z$mean[z$subject_id=="a.b"],2)
+  expect_equal(z$n_repeats[z$subject_id=="a"],1)
+})

@@ -5,7 +5,13 @@
 \alias{ultrasound_regions}
 \title{Read DICOM ultrasound with regional calibration}
 \usage{
-read_ultrasound(file, region = NULL, frames = NULL, max_samples = 5e+07)
+read_ultrasound(
+  file,
+  region = NULL,
+  frames = NULL,
+  max_samples = 5e+07,
+  allow_display_timing = FALSE
+)
 
 ultrasound_regions(file)
 }
@@ -17,6 +23,10 @@ ultrasound_regions(file)
 \item{frames}{Optional increasing, unique one-based source frame numbers.}
 
 \item{max_samples}{Maximum decoded sample count, including RGB channels.}
+
+\item{allow_display_timing}{Explicitly permit CineRate or
+RecommendedDisplayFrameRate as playback timing when acquisition timing is
+absent. Defaults to FALSE; the chosen source is recorded in provenance.}
 }
 \value{
 A \code{sono_image}; \code{ultrasound_regions()} returns a data frame.

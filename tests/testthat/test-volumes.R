@@ -69,7 +69,8 @@ test_that("exports preserve geometry, bytes and zero-based faces", {
 })
 
 test_that("vendor volume geometry conflicts require an explicit resolution", {
-  ds<-dicomr::dicom_dataset(Modality="US",NumberOfSlices=3L,PixelSpacing=c(0.4,0.4))
+  ds<-dicomr::dicom_dataset(Modality="US",Manufacturer="Eigen",ManufacturerModelName="Artemis",
+    NumberOfSlices=3L,PixelSpacing=c(0.4,0.4))
   ds<-dicomr::dcm_set(ds,"1129,0010","Eigen, Inc",vr="LO")
   ds<-dicomr::dcm_set(ds,"1129,1016",0.2,vr="DS")
   ds<-dicomr::dcm_set_pixel_data(ds,array(0:59,c(3,4,5)),photometric_interpretation="MONOCHROME2",bits_allocated=8)

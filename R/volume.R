@@ -173,7 +173,10 @@ read_artemis_volume <- function(file,max_samples=5e7,
   ds<-dicomr::read_dicom(file,stop_before_pixels=TRUE)
   creator<-dicomr::dcm_get(ds,"1129,0010")
   if(!identical(as.character(ds$Modality),"US") || is.null(creator) ||
-     !grepl("Eigen",as.character(creator),fixed=TRUE)) .stop("Not a supported Eigen Artemis volume.")
+     !grepl("Eigen",as.character(creator),fixed=TRUE) ||
+     !identical(as.character(ds$Manufacturer),"Eigen") ||
+     !identical(as.character(ds$ManufacturerModelName),"Artemis") ||
+     is.null(ds$NumberOfSlices)) .stop("Not a supported Eigen Artemis volume.")
   private<-as.numeric(dicomr::dcm_get(ds,"1129,1016"))
   .scalar(private,"Eigen VoxelSize",.Machine$double.eps)
   info<-dicomr::dcm_pixel_info(ds)

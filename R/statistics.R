@@ -11,7 +11,8 @@ aggregate_repeats <- function(data) {
     .stop("data needs subject_id, stage, mode and value rows.")
   for(k in keys) .text(as.character(data[[k]]),k)
   .numbers(data$value,"value")
-  groups <- interaction(data[keys],drop=TRUE,lex.order=TRUE)
+  groups <- interaction(lapply(data[keys], function(z) match(z, unique(z))),
+                        drop=TRUE, lex.order=TRUE)
   out <- lapply(split(seq_len(nrow(data)),groups),function(i) {
     z <- data[i[1],keys,drop=FALSE]
     z$n_repeats <- length(i); z$mean <- mean(data$value[i]); z$sd <- stats::sd(data$value[i]); z

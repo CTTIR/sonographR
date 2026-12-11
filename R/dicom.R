@@ -8,6 +8,9 @@
 #' @param region Optional region number from `ultrasound_regions()`.
 #' @param frames Optional increasing, unique one-based source frame numbers.
 #' @param max_samples Maximum decoded sample count, including RGB channels.
+#' @param allow_display_timing Explicitly permit CineRate or
+#'   RecommendedDisplayFrameRate as playback timing when acquisition timing is
+#'   absent. Defaults to FALSE; the chosen source is recorded in provenance.
 #' @return A `sono_image`; `ultrasound_regions()` returns a data frame.
 #' @export
 #' @examples
@@ -15,10 +18,14 @@
 #' x <- read_ultrasound(f)
 #' x
 read_ultrasound <- function(file, region = NULL, frames = NULL,
-                            max_samples = 5e7) {
+                            max_samples = 5e7, allow_display_timing = FALSE) {
   .scalar(max_samples, "max_samples", 1)
+  if(!is.logical(allow_display_timing) || length(allow_display_timing)!=1 || is.na(allow_display_timing))
+    .stop("allow_display_timing must be TRUE or FALSE.")
   ds <- dicomr::read_dicom(file, stop_before_pixels = TRUE)
   if (!identical(as.character(ds$Modality), "US")) .stop("Expected Modality US.")
+  if(identical(as.character(ds$SOPClassUID),"1.2.840.10008.5.1.4.1.1.6.2") ||
+     !is.null(ds$NumberOfSlices)) .stop("Spatial volume encoding: use a reviewed volume adapter, such as read_artemis_volume().")
   info <- dicomr::dcm_pixel_info(ds)
   nf <- info$frames
   if (is.null(frames)) frames <- seq_len(nf)
@@ -48,12 +55,23 @@ read_ultrasound <- function(file, region = NULL, frames = NULL,
     bounds <- c(rr$x0, rr$y0, rr$x1, rr$y1) + 1
     calibration <- paste("DICOM ultrasound region", region)
   }
-  times <- dicomr::dcm_frame_times(ds)
-  # A decoder fallback rate must not manufacture acquisition timing.
-  timing_present <- !is.null(ds$FrameTime) || !is.null(ds$FrameTimeVector) ||
-    !is.null(ds$CineRate) || !is.null(ds$RecommendedDisplayFrameRate)
-  if (!timing_present || length(times) != nf || any(!is.finite(times)) ||
-      any(diff(times) <= 0)) times <- NULL else times <- as.numeric(times[frames]) / 1000
+  times<-NULL;timing_source<-"unknown"
+  if(!is.null(ds$FrameTimeVector)) {
+    ftv<-as.numeric(ds$FrameTimeVector);.numbers(ftv,"FrameTimeVector",nf)
+    if(ftv[1]!=0 || any(ftv[-1]<=0)) .stop("Invalid FrameTimeVector increments.")
+    times<-cumsum(ftv)/1000;timing_source<-"FrameTimeVector"
+  } else if(!is.null(ds$FrameTime)) {
+    ft<-as.numeric(ds$FrameTime);.scalar(ft,"FrameTime",.Machine$double.eps)
+    times<-(seq_len(nf)-1)*ft/1000;timing_source<-"FrameTime"
+  } else if(allow_display_timing) {
+    rate<-ds$CineRate;timing_source<-"CineRate (playback assumption)"
+    if(is.null(rate)) {rate<-ds$RecommendedDisplayFrameRate;timing_source<-"RecommendedDisplayFrameRate"}
+    if(!is.null(rate)) {
+      .scalar(as.numeric(rate),"display rate",.Machine$double.eps)
+      times<-(seq_len(nf)-1)/as.numeric(rate)
+    } else timing_source<-"unknown"
+  }
+  if(!is.null(times)) times<-times[frames]
   ds <- dicomr::read_dicom(file)
   raw <- dicomr::dcm_pixel_array(ds, frames = frames)
   # dicomr removes singleton frame/channel axes, so restore its documented order.
@@ -66,7 +84,8 @@ read_ultrasound <- function(file, region = NULL, frames = NULL,
          transfer_syntax = info$transfer_syntax,
          photometric_interpretation = info$photometric_interpretation,
          decoder = paste("dicomr", utils::packageVersion("dicomr")),
-         semantics = "cine", intensity = "stored display values scaled by bit depth"))
+         semantics = if(is.null(times)) "frames; timing unknown" else "timed frames",
+         timing_source=timing_source, intensity = "stored display values scaled by bit depth"))
   out$regions <- regs
   out
 }

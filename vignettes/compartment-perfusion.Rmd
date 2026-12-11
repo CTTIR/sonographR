@@ -1,0 +1,114 @@
+---
+title: "Compartment-perfusion research: a complete worked analysis"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Compartment-perfusion research: a complete worked analysis}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>",fig.width=7,fig.height=4.5)
+library(sonographR)
+```
+
+This workflow addresses repeated Doppler signal-area measurements. The motivating
+research question is whether a controlled experimental condition changes the
+displayed intramuscular signal. It is not a validated test for acute compartment
+syndrome. All observations and images below are independently synthetic.
+
+## Acquisition and annotation
+
+Prespecify the muscle/compartment, plane, laterality, ROI, transducer position,
+probe pressure, gain, wall filter, pulse repetition frequency and cardiac phase.
+Keep acquisition phase as an explicit field. Distinguish external cuff pressure
+from an actual intracompartmental pressure measurement. Record any reference
+assessment separately from the index measurement.
+
+```{r segmentation, fig.cap="Synthetic colour signal with a fixed analysis ROI; this is not a patient image."}
+e <- sono_example("doppler")
+plot_sono(e$image,roi=e$roi,main="Synthetic signal-area measurement")
+signal <- colour_signal(e$image,e$roi,saturation=0.3,value=0.15)
+signal_fraction(signal,e$roi)
+```
+
+The numerator counts valid ROI pixels classified as signal. The denominator is
+the valid ROI area, including pixels without signal. Colour maps, legends and
+annotations can confound saturation segmentation. Motion and flash artefacts
+can create signal without representing perfusion. For monochrome microvascular
+exports, supply an independently reviewed signal mask instead.
+
+## Inspect sensitivity to a processing choice
+
+```{r thresholds}
+thresholds <- c(0.15,0.3,0.5,0.7)
+data.frame(saturation=thresholds,percent=vapply(thresholds,function(s) {
+  signal_fraction(colour_signal(e$image,e$roi,saturation=s),e$roi)$percent
+},numeric(1)))
+```
+
+This phantom separates red signal from grayscale sharply, so its robustness is
+not representative of noisy patient images. Real workflows should retain masks,
+thresholds, reviewer decisions and disagreements rather than only final values.
+
+## Aggregate technical repeats
+
+```{r aggregate}
+raw <- sono_example("study")
+c(acquisitions=nrow(raw),participants=length(unique(raw$subject_id)))
+stage <- aggregate_repeats(raw)
+head(stage)
+```
+
+Every row of `stage` represents one participant, stage and mode, averaging three
+technical repeats. Frames and repeated acquisitions do not increase the number
+of independent participants. The synthetic stage names are deliberately generic;
+they do not stand for a clinical disease label.
+
+```{r paired}
+power <- subset(stage,mode=="power")
+b <- subset(power,stage=="baseline",select=c(subject_id,mean))
+c <- subset(power,stage=="challenge",select=c(subject_id,mean))
+paired <- merge(b,c,by="subject_id",suffixes=c("_baseline","_challenge"))
+change <- paired_change(paired$subject_id,paired$mean_baseline,paired$mean_challenge)
+head(change)
+```
+
+Join by participant key, never by row position. Missing pairs require an explicit
+exclusion count and reason. A zero baseline yields an undefined relative change;
+`paired_change()` preserves the absolute change and reports the reason.
+
+```{r trajectory, fig.cap="Within-participant changes in synthetic power Doppler signal fraction."}
+matplot(1:2,t(as.matrix(paired[c("mean_baseline","mean_challenge")])),type="l",
+        lty=1,col=grDevices::adjustcolor("#247C8B",alpha.f=0.45),xaxt="n",
+        xlab="Experimental stage",ylab="Signal area (%)")
+axis(1,1:2,c("Baseline","Challenge"))
+points(1:2,colMeans(paired[c("mean_baseline","mean_challenge")]),
+       pch=19,col="#D76532",cex=1.4)
+```
+
+## Define the estimand before inference
+
+```{r estimands}
+c(mean_individual_percent_change=mean(change$percent_change),
+  percent_change_of_group_means=100*(mean(change$followup)/mean(change$baseline)-1),
+  mean_absolute_change=mean(change$absolute_change))
+stats::wilcox.test(change$followup,change$baseline,paired=TRUE,exact=FALSE)
+```
+
+The two percentage summaries answer different questions. Specify the intended
+quantity and the handling of zero baselines in advance. The paired test shown
+is a teaching example. Multiple modes and stages require a prespecified
+multiplicity strategy or a clearly exploratory interpretation. More complex
+longitudinal data can use an appropriate mixed model with participant effects.
+
+## Reporting and evidence limits
+
+Report participants, acquisitions, technical repeats, rejected images, excluded
+ROI pixels, baseline-zero cases, settings and phase. Compare like acquisition
+modes. A colour signal fraction is neither velocity nor calibrated volumetric
+blood flow. An experimental-stage ROC is not clinical diagnostic accuracy.
+
+The [AAOS acute compartment syndrome guideline](https://www.aaos.org/quality/quality-programs/acute-compartment-syndrome/)
+provides the relevant clinical evidence context. This vignette supplies research
+analysis tools and does not replace clinical assessment or pressure monitoring.

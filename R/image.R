@@ -76,3 +76,25 @@ sono_frame <- function(x, frame = 1L, grayscale = TRUE) {
   if (!grayscale) return(z)
   0.2126 * z[, , 1] + 0.7152 * z[, , 2] + 0.0722 * z[, , 3]
 }
+
+#' Crop an ultrasound image within its calibrated region
+#' @param x A `sono_image`.
+#' @param bounds Inclusive rectangle c(xmin,ymin,xmax,ymax) in the current image.
+#' @return A `sono_image` with local pixel coordinates, unchanged spacing and
+#'   timing, and a recorded source-coordinate offset. The source is not modified.
+#' @export
+#' @examples
+#' e <- sono_example("doppler")
+#' crop_ultrasound(e$image,c(12,24,68,54))
+crop_ultrasound <- function(x,bounds) {
+  .image(x)
+  roi_rectangle(dim(x$pixels)[1:2],bounds)
+  if(!is.null(x$spacing_mm)) .within(x,rbind(bounds[1:2],bounds[3:4]))
+  p<-x$provenance
+  offset<-p$crop_offset_xy
+  if(is.null(offset)) offset<-c(0,0)
+  p$crop_offset_xy<-offset+bounds[1:2]-1
+  p$crop_bounds_in_parent<-bounds
+  sono_image(x$pixels[bounds[2]:bounds[4],bounds[1]:bounds[3],,,drop=FALSE],
+    x$spacing_mm,x$times_s,x$calibration,provenance=p)
+}

@@ -1,0 +1,114 @@
+---
+title: "Spatial reconstruction, coverage and 3D rendering"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Spatial reconstruction, coverage and 3D rendering}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>",fig.width=7,fig.height=5)
+library(sonographR)
+```
+
+## Geometry before rendering
+
+A credible 3D reconstruction requires spatial information. For tracked freehand
+ultrasound, combine image-to-probe calibration and probe-to-reference tracking
+to obtain one **image-mm-to-world-mm** transform per frame. Validate timing
+alignment, tracking quality and the coordinate convention independently.
+
+The local image origin is the centre of pixel (column=1,row=1). Local x grows
+with column and local y with row. Each pose has a proper orthonormal rotation
+and translation in millimetres. A probe pose without image calibration is
+insufficient. These are the same broad prerequisites described in the
+[PLUS reconstruction documentation](https://pluslib.readthedocs.io/en/latest/algorithms/AlgorithmVolumeReconstruction.html).
+
+## A known-geometry spatial sweep
+
+```{r reconstruct}
+e <- sono_example("sweep")
+dim(e$poses)
+e$poses[,,1]
+volume <- reconstruct_volume(e$image,e$poses,spacing_mm=c(1,1,1),method="trilinear")
+volume
+max(abs(volume$values-e$truth$values))
+```
+
+The planes in this synthetic experiment fall exactly on the target grid.
+Therefore reconstruction should recover every known value. For off-grid planes,
+trilinear splatting distributes sample weight to the neighbouring grid centres.
+Repeated observations are averaged by accumulated weight.
+
+```{r orthogonal, fig.width=8, fig.height=3.5, fig.cap="Orthogonal sections of a reconstructed synthetic sweep with known ground truth."}
+plot_volume(volume,main="Synthetic sweep: inspect all three planes")
+```
+
+## Missing coverage remains missing
+
+```{r holes}
+sparse <- sono_image(e$image$pixels[,,c(1,5,10,15,20),,drop=FALSE],
+  spacing_mm=c(1,1),calibration="Synthetic known spacing")
+holes <- reconstruct_volume(sparse,e$poses[,,c(1,5,10,15,20),drop=FALSE],c(1,1,1))
+c(observed_voxels=sum(holes$weights>0),unobserved_voxels=sum(holes$weights==0))
+stopifnot(all(is.na(holes$values)==(holes$weights==0)))
+```
+
+No hole filling is applied. Treating zero coverage as zero intensity would
+confuse unobserved space with dark tissue. Output voxel size controls both
+resolution and memory. Finer spacing does not create information that was not
+acquired; inspect coverage before choosing a presentation resolution.
+
+## Voxel boundary surfaces
+
+```{r surface, fig.cap="Physical-coordinate voxel boundary of the synthetic high-intensity structure; no smoothing or learned anatomy is used."}
+mesh <- surface_mesh(volume,level=0.65)
+plot_surface(mesh,theta=30,phi=25,main="Synthetic structure: reconstructed 3D boundary")
+```
+
+Each exposed voxel face becomes two triangles. This makes the sampling visible
+and avoids claiming subvoxel detail. An intensity threshold is an illustrative
+mask, not an anatomical segmentation. For research measurements use an expert
+or independently validated segmentation and document uncertainty. A surface
+from incomplete coverage can include boundaries of missing observations.
+
+```{r interactive, eval=FALSE}
+view_surface(mesh)  # Optional rgl htmlwidget: rotate and zoom
+```
+
+## Export and verify coordinates
+
+```{r export}
+nrrd <- tempfile(fileext=".nrrd")
+ply <- tempfile(fileext=".ply")
+write_sono_nrrd(volume,nrrd)
+write_sono_ply(mesh,ply)
+voxel_to_world(volume,rbind(c(1,1,1),c(10,10,10)))
+unlink(c(nrrd,ply))
+```
+
+NRRD stores array dimensions, spacing, origin, direction and NaN holes. PLY
+stores physical vertex coordinates and triangular faces. Import these into a
+separate viewer such as 3D Slicer and compare known landmarks and dimensions.
+The coordinate frame may be local; do not infer patient left/right from it.
+
+## Real vendor volumes
+
+`read_artemis_volume()` supports the documented Eigen Artemis isotropic volume
+encoding used in TCIA's Prostate-MRI-US-Biopsy collection. It returns an already
+reconstructed volume in voxel-local coordinates. Some source files have
+conflicting standard and private spacings. The default importer stops on that
+conflict; an explicit reviewed choice is recorded in provenance.
+
+```{r artemis, eval=FALSE}
+v <- read_artemis_volume("00000001.dcm",spacing_source="pixel_spacing")
+v$provenance$spacing_candidates
+plot_volume(downsample_volume(v,4),main="Real ultrasound; local coordinates")
+```
+
+Display subsampling adjusts spacing and retains the first-voxel origin. It uses
+nearest samples without antialias filtering, so retain the original resolution
+for quantitative work. See the online open-data article for actual validation
+receipts, figures and source attribution. Prostate data demonstrate geometry
+interoperability, not trauma diagnostic performance.

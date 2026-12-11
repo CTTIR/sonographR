@@ -62,7 +62,7 @@ doppler_indices <- function(time_s, velocity_cm_s, end_diastolic_cm_s) {
   .scalar(end_diastolic_cm_s,"end_diastolic_cm_s")
   if (length(time_s)<2 || any(diff(time_s)<=0)) .stop("Need at least two increasing times.")
   peak <- max(velocity_cm_s)
-  avg <- sum(diff(time_s)*(head(velocity_cm_s,-1)+tail(velocity_cm_s,-1))/2)/diff(range(time_s))
+  avg <- sum(diff(time_s)*(utils::head(velocity_cm_s,-1)+utils::tail(velocity_cm_s,-1))/2)/diff(range(time_s))
   if (peak<=0 || avg<=0) .stop("RI/PI require positive peak and mean velocity in the chosen direction.")
   if (end_diastolic_cm_s > peak) .stop("End-diastolic velocity exceeds the sampled peak.")
   data.frame(psv_cm_s=peak, edv_cm_s=end_diastolic_cm_s, mean_cm_s=avg,
@@ -76,7 +76,7 @@ doppler_indices <- function(time_s, velocity_cm_s, end_diastolic_cm_s) {
 #' @export
 #' @examples
 #' e <- sono_example("cine")
-#' head(time_intensity(e$image, e$roi))
+#' utils::head(time_intensity(e$image, e$roi))
 time_intensity <- function(x, roi) {
   .image(x); .mask(roi, dim(x$pixels)[1:2], "roi")
   if (is.null(x$times_s)) .stop("Recorded frame times are required.")
@@ -106,7 +106,7 @@ enhancement_summary <- function(time_s,intensity,baseline=1L) {
   base <- mean(intensity[baseline]); v <- intensity-base; peak <- which.max(v)
   if(any(baseline>peak)) .stop("Baseline indices extend beyond the peak.")
   data.frame(baseline=base, peak_enhancement=v[peak], time_to_peak_s=time_s[peak]-time_s[1],
-             auc_intensity_s=sum(diff(time_s)*(head(v,-1)+tail(v,-1))/2))
+             auc_intensity_s=sum(diff(time_s)*(utils::head(v,-1)+utils::tail(v,-1))/2))
 }
 
 #' Extract an M-mode display along one cine column

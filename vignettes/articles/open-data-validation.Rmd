@@ -1,0 +1,136 @@
+---
+title: "Open DICOM data: downloads, iteration and independent validation"
+output: rmarkdown::html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>")
+library(sonographR)
+```
+
+This website article records the real-data work behind version 0.1.0. Installed
+vignettes use synthetic fixtures so they can be built offline without external
+licences or downloads. Original DICOM objects stay outside the package.
+
+## Selected validation cohort
+
+| Collection | Downloaded sample | Technical purpose | Reuse |
+|---|---|---|---|
+| TCIA Prostate-MRI-US-Biopsy | 3 volumes, subjects 0001–0003; 682 slices | Vendor volume geometry, axes and inconsistent spacing metadata | CC BY 4.0 |
+| TCIA B-mode-and-CEUS-Liver | 3 cine objects, LiverUS-107; 114 frames | YBR colour conversion, regional calibration and acquisition timing | CC BY 4.0 |
+| Clinical Ultrasound Image Repository | 12 still objects, 3 subjects; grayscale and RGB | DICOM interchange across image forms | CC BY-NC 4.0 |
+
+Total: **18 DICOM objects, seven subjects, 808 frames/slices and 359,697,212
+channel samples**. These samples were selected for technical coverage, not
+representative clinical performance. No trained clinical model is distributed.
+The musculoskeletal Mendeley dataset is catalogued but its file host returned a
+browser challenge during retrieval; it is not counted as downloaded or tested.
+
+## Explicit and verifiable download
+
+```{r manifests}
+ultrasound_downloads()[,c("id","collection","license","bytes")]
+```
+
+```{r download, eval=FALSE}
+dir.create("research-data",showWarnings=FALSE)
+archive <- download_ultrasound("prostate-0001", "research-data")
+unzip(archive,exdir="research-data/prostate-0001")
+# Inspect ultrasound_downloads() for the actual extracted file and source IDs.
+v <- read_artemis_volume("research-data/prostate-0001/00000001.dcm",
+                         spacing_source="pixel_spacing")
+v$provenance$spacing_candidates
+plot_volume(downsample_volume(v,3))
+```
+
+Downloads retain source bytes and a CSV receipt. A cached file with a different
+checksum stops the operation instead of being overwritten. Noncommercial
+samples require `academic_use=TRUE` for eligible use; this flag does not expand
+the upstream licence. Read the original collection terms and cite its authors.
+
+## What the real files changed
+
+- **Volume semantics:** an Artemis stack is spatial, whereas a liver cine is
+  temporal. The generic importer rejects known volume encodings; an explicit
+  adapter handles the supported Eigen Artemis layout.
+- **Spacing conflict:** prostate subject 0003 has standard PixelSpacing 0.356 mm
+  and private VoxelSize 0.178 mm. Default import stops. Validation explicitly
+  chooses standard PixelSpacing and retains all candidates in provenance;
+  agreement with pydicom confirms that choice was implemented, not which value
+  is anatomically correct. The aspect-ratio-derived candidate also differs
+  slightly from the other values in subject 0002.
+- **Colour and region bounds:** the liver files contain YBR colour samples and
+  two calibrated spatial regions. Conversion and region selection are explicit;
+  cropping preserves the source pixel offset and spacing.
+- **Timing:** acquisition FrameTime and FrameTimeVector take priority. Display
+  frame rates are not assumed to be acquisition timing. Invalid increments
+  produce an error; missing timing remains missing.
+
+## Inspect real volume geometry
+
+```{r real-volume, echo=FALSE, out.width="100%", fig.cap="TCIA Prostate-MRI-US-Biopsy-0001; orthogonal local-coordinate planes, subsampled by three for display. CC BY 4.0."}
+knitr::include_graphics("../../man/figures/real-volume.png")
+```
+
+Source: Natarajan S, Priester A, Margolis D, Huang J, Marks L (2020),
+*Prostate MRI and Ultrasound With Pathology and Coordinates of Tracked Biopsy*
+(version 2), TCIA, [doi:10.7937/TCIA.2020.A61IOC1A](https://doi.org/10.7937/TCIA.2020.A61IOC1A).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Display processing: isotropic standard PixelSpacing selection, nearest-sample
+stride of three, and orthogonal midplanes. No patient-axis interpretation.
+
+## Inspect a calibrated cine region
+
+```{r liver-import, eval=FALSE}
+regions <- ultrasound_regions("liver-cine.dcm")
+x <- read_ultrasound("liver-cine.dcm",region=1)
+x$times_s
+cropped <- crop_ultrasound(x,x$bounds)
+plot_sono(cropped,frame=1)
+# Draw a scientifically justified ROI inside the cropped field before analysis.
+```
+
+```{r real-liver, echo=FALSE, out.width="75%", fig.cap="TCIA LiverUS-107, first object and frame, cropped to calibrated region 1. CC BY 4.0."}
+knitr::include_graphics("../../man/figures/real-liver.png")
+```
+
+Source: Eisenbrey J, Lyshchik A, Wessner C (2021), *Ultrasound data of a variety
+of liver masses*, TCIA,
+[doi:10.7937/TCIA.2021.v4z7-tc39](https://doi.org/10.7937/TCIA.2021.v4z7-tc39).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Processing: YBR-to-RGB display conversion and crop to the first calibrated
+spatial region. The illustrated panel is a B-mode view; the source collection's
+name does not make every pixel a quantitative contrast measurement.
+
+## Independent comparison and limits
+
+The R script reads every selected DICOM through the package. A separate Python
+script uses pydicom, converts to the same explicitly documented axis order, and
+compares SHA-256 digests of **all** eight-bit decoded samples, region-selected
+spacing and available timing. All 18 objects passed. The two paths are not
+independent evidence of the correctness of scanner metadata; they test decoding
+and coordinate handling against one another.
+
+The [validation directory](https://github.com/CTTIR/sonographR/tree/main/validation)
+contains exact scripts, source receipts and machine-readable results. Synthetic
+known-truth tests separately check off-grid reconstruction weights, rotations,
+physical distances, coverage holes and subject-grouped splitting. Training and
+cross-validation demonstrations use synthetic study records, with all records
+from one subject kept together.
+
+Unsupported transfer syntaxes, other vendors, spatially tracked trauma datasets,
+clinical endpoints and multicentre transportability remain separate validation
+targets. This bounded sample is not a scanner certification, clinical diagnostic
+study or accuracy estimate for compartment syndrome.
+
+
+## Interactive reconstruction teaching example
+
+Rotate and zoom the synthetic surface below. Its input poses and voxel values
+are known; the reconstruction tutorial derives the geometry and inspects
+coverage before rendering. This object contains no clinical images.
+
+```{r interactive-surface, echo=TRUE}
+mesh <- surface_mesh(sono_example("volume"),level=0.65)
+if (requireNamespace("rgl",quietly=TRUE)) view_surface(mesh)
+```

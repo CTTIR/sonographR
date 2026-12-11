@@ -19,5 +19,5 @@ Extract a timed ROI display-intensity curve
 }
 \examples{
 e <- sono_example("cine")
-head(time_intensity(e$image, e$roi))
+utils::head(time_intensity(e$image, e$roi))
 }
