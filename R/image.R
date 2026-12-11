@@ -82,6 +82,8 @@ sono_frame <- function(x, frame = 1L, grayscale = TRUE) {
 #' @param bounds Inclusive rectangle c(xmin,ymin,xmax,ymax) in the current image.
 #' @return A `sono_image` with local pixel coordinates, unchanged spacing and
 #'   timing, and a recorded source-coordinate offset. The source is not modified.
+#'   Reconstruction poses must refer to the cropped first-pixel centre; compose
+#'   the parent pose with the crop translation before reconstruction.
 #' @export
 #' @examples
 #' e <- sono_example("doppler")

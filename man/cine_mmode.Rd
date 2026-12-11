@@ -13,7 +13,8 @@ cine_mmode(x, column)
 }
 \value{
 A list with depth-by-time intensity, time_s, and depth_mm (NULL
-without calibration). This is a reslice of recorded cine, not native M-mode.
+without calibration). Depth is relative to the first calibrated row, not
+an absolute distance from the probe. This reslices cine, not native M-mode.
 }
 \description{
 Extract an M-mode display along one cine column

@@ -113,7 +113,8 @@ enhancement_summary <- function(time_s,intensity,baseline=1L) {
 #' @param x A timed `sono_image`.
 #' @param column One-based column within the image.
 #' @return A list with depth-by-time intensity, time_s, and depth_mm (NULL
-#'   without calibration). This is a reslice of recorded cine, not native M-mode.
+#'   without calibration). Depth is relative to the first calibrated row, not
+#'   an absolute distance from the probe. This reslices cine, not native M-mode.
 #' @export
 #' @examples
 #' e <- sono_example("cine")

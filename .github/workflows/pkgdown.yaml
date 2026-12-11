@@ -12,7 +12,12 @@ jobs:
   pkgdown:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       RGL_USE_NULL: true
@@ -29,8 +34,10 @@ jobs:
       - name: Build documentation
         run: pkgdown::build_site_github_pages(dest_dir = "_site", new_process = FALSE, install = FALSE)
         shell: Rscript {0}
-      - name: Publish documentation
-        uses: JamesIves/github-pages-deploy-action@v4
+      - name: Upload documentation
+        uses: actions/upload-pages-artifact@v3
         with:
-          branch: gh-pages
-          folder: _site
+          path: _site
+      - name: Publish documentation
+        id: deployment
+        uses: actions/deploy-pages@v4

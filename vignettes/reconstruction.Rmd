@@ -45,6 +45,16 @@ Repeated observations are averaged by accumulated weight.
 plot_volume(volume,main="Synthetic sweep: inspect all three planes")
 ```
 
+## Cropping changes the image origin
+
+If a parent image is cropped, its first-pixel centre moves. Compose each parent
+pose with the crop translation before using the cropped image. A recorded pixel
+offset is provenance; it does not automatically alter an external tracking pose.
+For a crop beginning at column `xmin` and row `ymin`, with original x/y spacing
+`sx` and `sy`, use `parent_pose %*% translation`, where the translation is
+`c((xmin-1)*sx, (ymin-1)*sy, 0)` in image millimetres. Alternatively reconstruct
+the original image with an ROI mask, which preserves the original origin.
+
 ## Missing coverage remains missing
 
 ```{r holes}

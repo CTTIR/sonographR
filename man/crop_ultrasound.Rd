@@ -14,6 +14,8 @@ crop_ultrasound(x, bounds)
 \value{
 A \code{sono_image} with local pixel coordinates, unchanged spacing and
 timing, and a recorded source-coordinate offset. The source is not modified.
+Reconstruction poses must refer to the cropped first-pixel centre; compose
+the parent pose with the crop translation before reconstruction.
 }
 \description{
 Crop an ultrasound image within its calibrated region

@@ -15,7 +15,7 @@ eFAST collection and spatial ultrasound reconstruction.
 
 [Getting started](https://cttir.github.io/sonographR/articles/getting-started.html) ·
 [Function reference](https://cttir.github.io/sonographR/reference/index.html) ·
-[Research review](design/RESEARCH.md) · [Detailed concept](design/CONCEPT.md)
+[Research review](https://github.com/CTTIR/sonographR/blob/main/design/RESEARCH.md) · [Detailed concept](https://github.com/CTTIR/sonographR/blob/main/design/CONCEPT.md)
 
 ## Install
 
@@ -149,20 +149,20 @@ ultrasound_downloads()  # Bounded samples with pinned SHA-256 checksums
 ```
 
 [Open-data walkthrough](https://cttir.github.io/sonographR/articles/open-data-validation.html) ·
-[Reproduction scripts and results](validation/README.md)
+[Reproduction scripts and results](https://github.com/CTTIR/sonographR/blob/main/validation/README.md)
 
 ## Scope and quality
 
-The [research review](design/RESEARCH.md) explains how sonographR complements
+The [research review](https://github.com/CTTIR/sonographR/blob/main/design/RESEARCH.md) explains how sonographR complements
 DICOM readers, PLUS, 3D Slicer and specialist segmentation software. The
-[concept](design/CONCEPT.md) specifies units, array conventions, inference
+[concept](https://github.com/CTTIR/sonographR/blob/main/design/CONCEPT.md) specifies units, array conventions, inference
 boundaries and staged acceptance criteria.
 
 All six installed vignettes and examples run offline on synthetic data. Tests
 cover asymmetric pixel orientation, anisotropic calibration, repeated-subject
 splits, known-truth reconstruction, missing coverage and protected exports.
 CI checks Linux, Windows and macOS. Real-data validation is a separate,
-reproducible opt-in workflow; [release evidence](validation/README.md) records
+reproducible opt-in workflow; [release evidence](https://github.com/CTTIR/sonographR/blob/main/validation/README.md) records
 what was actually tested.
 
 Research software: no diagnostic classifier, compartment-pressure estimate or
