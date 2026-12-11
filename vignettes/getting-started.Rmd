@@ -19,9 +19,12 @@ The package provides research measurements, not clinical diagnoses.
 ## Install and choose a workflow
 
 ```{r install, eval=FALSE}
-install.packages("sonographR", repos=c("https://cttir.r-universe.dev",
-                                     "https://cloud.r-project.org"))
-# Development source: pak::pak("CTTIR/sonographR")
+install.packages("pak")
+pak::pak("CTTIR/sonographR")
+
+# Alternative after the CTTIR R-universe build is available:
+# install.packages("sonographR", repos=c("https://cttir.r-universe.dev",
+#                                      "https://cloud.r-project.org"))
 ```
 
 The core functions run in R without Python or a GPU. DICOM decoding uses
