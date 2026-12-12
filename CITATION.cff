@@ -5,6 +5,18 @@ type: software
 authors:
   - family-names: Heller
     given-names: R.
+  - family-names: "Bauer"
+    given-names: "Andreas"
+  - family-names: "Riesner"
+    given-names: "Hans-Joachim"
+  - family-names: "Grunert"
+    given-names: "Michael"
+  - family-names: "Achatz"
+    given-names: "Gerhard"
+  - family-names: "Biglari"
+    given-names: "Bahram"
+  - family-names: "Younsi"
+    given-names: "Alexander"
 version: 0.1.0
 license: MIT
 repository-code: "https://github.com/CTTIR/sonographR"

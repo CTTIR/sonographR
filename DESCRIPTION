@@ -1,8 +1,15 @@
 Package: sonographR
 Title: Calibrated Ultrasound Analysis and Reconstruction for Research
 Version: 0.1.0
-Authors@R: person("R.", "Heller", role = c("aut", "cre", "cph"),
-    email = "raban.heller@uni-ulm.de")
+Authors@R: c(
+    person("R.", "Heller", , "raban.heller@uni-ulm.de", role = c("aut", "cre", "cph"), comment = c(affiliation = "Ulm University")),
+    person("Andreas", "Bauer", role = "aut"),
+    person("Hans-Joachim", "Riesner", role = "aut"),
+    person("Michael", "Grunert", role = "aut"),
+    person("Gerhard", "Achatz", role = "aut"),
+    person("Bahram", "Biglari", role = "aut"),
+    person("Alexander", "Younsi", role = "aut")
+  )
 Description: Collects ultrasound acquisition records and supports calibrated
     image measurements, Doppler signal-area analysis, time-intensity curves,
     repeated-measures summaries and subject-grouped validation. Reads DICOM
