@@ -12,10 +12,11 @@ knitr::opts_chunk$set(collapse=TRUE,comment="#>",fig.width=7,fig.height=4.5)
 library(sonographR)
 ```
 
-The examples here are synthetic. They show how to separate image measurements,
-participant-level analysis and model evaluation. These operations are useful
-across muscle, vascular, soft-tissue and contrast-enhanced ultrasound research;
-their clinical interpretation depends on a separately validated protocol.
+The distinction between image measurements, participant-level analysis and
+model evaluation is illustrated using synthetic examples. These operations are
+useful across muscle, vascular, soft-tissue and contrast-enhanced ultrasound
+research; their clinical interpretation depends on a separately validated
+protocol.
 
 ## Time-intensity analysis
 
@@ -97,9 +98,9 @@ attach a naive independent-frame confidence interval to this ROC.
 Learn imputation values, scaling parameters, feature selection, segmentation
 thresholds and tuning decisions on training data only. Nested resampling is
 needed when choosing hyperparameters from validation performance. A later
-external cohort should remain untouched during this process. Keep modes,
-devices, operators and study sites in the audit so a split can test the intended
-generalisation question.
+external cohort should remain untouched during this process. Retain
+information on modes, devices, operators and study sites in the audit so that
+the split addresses the intended question of generalisation.
 
 The small logistic wrapper deliberately requires finite numeric predictors.
 It does not silently impute, optimise a threshold, rebalance rows, or replace a

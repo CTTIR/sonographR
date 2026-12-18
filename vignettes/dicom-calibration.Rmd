@@ -14,11 +14,12 @@ library(sonographR)
 
 ## Coordinate contract
 
-`sono_image` stores row, column, frame, channel arrays. All pixels are display
-values scaled to 0 to 1 using the stored bit depth; there is no per-image
-min/max normalisation. Colour is RGB after decoding. The importer supports
-unsigned display data up to 16 bits and the documented `dicomr` codecs.
-Unsupported photometric interpretations or codecs fail explicitly.
+`sono_image` stores row, column, frame, channel arrays. Pixel values represent
+display values scaled from 0 to 1 according to the stored bit depth. No
+per-image min/max normalisation is applied. Colour is RGB after decoding. The
+importer supports unsigned display data up to 16 bits and the documented
+`dicomr` codecs. Unsupported photometric interpretations or codecs fail
+explicitly.
 
 ```{r coordinates}
 f <- system.file("extdata","synthetic-us.dcm",package="sonographR")

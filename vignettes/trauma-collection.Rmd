@@ -12,9 +12,10 @@ knitr::opts_chunk$set(collapse=TRUE,comment="#>")
 library(sonographR)
 ```
 
-The package's collection schema applies to multiple ultrasound research
-questions. A registry links acquisition settings, reviewed image quality and
-findings without turning missing images into negative outcomes.
+The collection schema provided by the package can be applied to different
+research questions in ultrasound imaging. A registry links acquisition
+settings, reviewed image quality and findings without turning missing images
+into negative outcomes.
 
 ## A complete examination record
 
@@ -76,6 +77,7 @@ unlink(paths)
 ```
 
 The adjacent dictionary preserves field meanings. Retain the source image hash
-and annotation version when linking measurements. De-identification, consent,
-ethics approval and clinical interpretation remain part of the owning study;
-the package does not infer them from an acquisition sheet.
+and annotation version when linking measurements. Responsibility for
+de-identification, consent, ethics approval and clinical interpretation
+remains with the study team. None of these can be inferred by the package from
+an acquisition sheet.

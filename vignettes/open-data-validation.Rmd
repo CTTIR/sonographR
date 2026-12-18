@@ -8,9 +8,10 @@ knitr::opts_chunk$set(collapse=TRUE,comment="#>")
 library(sonographR)
 ```
 
-This website article records the real-data work behind version 0.1.0. Installed
-vignettes use synthetic fixtures so they can be built offline without external
-licences or downloads. Original DICOM objects stay outside the package.
+This article documents the analyses performed with real data for version
+0.1.0. Installed vignettes use synthetic fixtures so they can be built offline
+without external licences or downloads. Original DICOM objects stay outside
+the package.
 
 ## Selected validation cohort
 
@@ -122,10 +123,11 @@ physical distances, coverage holes and subject-grouped splitting. Training and
 cross-validation demonstrations use synthetic study records, with all records
 from one subject kept together.
 
-Unsupported transfer syntaxes, other vendors, spatially tracked trauma datasets,
-clinical endpoints and multicentre transportability remain separate validation
-targets. This bounded sample is not a scanner certification, clinical diagnostic
-study or accuracy estimate for compartment syndrome.
+Unsupported transfer syntaxes, other vendors, spatially tracked trauma
+datasets, clinical endpoints and multicentre transportability remain separate
+validation targets. This limited sample does not provide scanner
+certification, constitute a clinical diagnostic study or yield an accuracy
+estimate for compartment syndrome.
 
 
 ## Interactive reconstruction teaching example

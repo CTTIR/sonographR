@@ -12,10 +12,10 @@ knitr::opts_chunk$set(collapse=TRUE,comment="#>",fig.width=7,fig.height=4.5)
 library(sonographR)
 ```
 
-This workflow addresses repeated Doppler signal-area measurements. The motivating
-research question is whether a controlled experimental condition changes the
-displayed intramuscular signal. It is not a validated test for acute compartment
-syndrome. All observations and images below are independently synthetic.
+Repeated Doppler signal-area measurements are used to assess whether a
+controlled experimental condition changes the displayed intramuscular signal.
+It is not a validated test for acute compartment syndrome. All observations
+and images below are independently synthetic.
 
 ## Acquisition and annotation
 
@@ -104,10 +104,11 @@ longitudinal data can use an appropriate mixed model with participant effects.
 
 ## Reporting and evidence limits
 
-Report participants, acquisitions, technical repeats, rejected images, excluded
-ROI pixels, baseline-zero cases, settings and phase. Compare like acquisition
-modes. A colour signal fraction is neither velocity nor calibrated volumetric
-blood flow. An experimental-stage ROC is not clinical diagnostic accuracy.
+Report the numbers of participants, acquisitions, technical repeats, rejected
+images, excluded ROI pixels and baseline-zero cases, together with the
+settings and phase. Compare like acquisition modes. A colour signal fraction
+is neither velocity nor calibrated volumetric blood flow. An
+experimental-stage ROC is not clinical diagnostic accuracy.
 
 The [AAOS acute compartment syndrome guideline](https://www.aaos.org/quality/quality-programs/acute-compartment-syndrome/)
 provides the relevant clinical evidence context. This vignette supplies research

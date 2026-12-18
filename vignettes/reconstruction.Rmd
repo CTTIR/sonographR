@@ -14,10 +14,11 @@ library(sonographR)
 
 ## Geometry before rendering
 
-A credible 3D reconstruction requires spatial information. For tracked freehand
-ultrasound, combine image-to-probe calibration and probe-to-reference tracking
-to obtain one **image-mm-to-world-mm** transform per frame. Validate timing
-alignment, tracking quality and the coordinate convention independently.
+Spatial information is a prerequisite for a credible 3D reconstruction. For
+tracked freehand ultrasound, combine image-to-probe calibration and
+probe-to-reference tracking to obtain one **image-mm-to-world-mm** transform
+per frame. Validate timing alignment, tracking quality and the coordinate
+convention independently.
 
 The local image origin is the centre of pixel (column=1,row=1). Local x grows
 with column and local y with row. Each pose has a proper orthonormal rotation
@@ -117,8 +118,9 @@ v$provenance$spacing_candidates
 plot_volume(downsample_volume(v,4),main="Real ultrasound; local coordinates")
 ```
 
-Display subsampling adjusts spacing and retains the first-voxel origin. It uses
-nearest samples without antialias filtering, so retain the original resolution
-for quantitative work. See the online open-data article for actual validation
-receipts, figures and source attribution. Prostate data demonstrate geometry
-interoperability, not trauma diagnostic performance.
+Display subsampling adjusts spacing and retains the first-voxel origin. The
+method uses the nearest samples without antialias filtering. Retain the
+original resolution for quantitative analyses. See the online open-data
+article for actual validation receipts, figures and source attribution.
+Prostate data demonstrate geometry interoperability, not trauma diagnostic
+performance.

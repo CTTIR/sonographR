@@ -13,8 +13,8 @@ library(sonographR)
 ```
 
 `sonographR` connects ultrasound collection, calibrated measurement, analysis
-and visualisation. All examples in this vignette are synthetic and run offline.
-The package provides research measurements, not clinical diagnoses.
+and visualisation. All examples use synthetic data and can be run offline. The
+package provides research measurements, not clinical diagnoses.
 
 ## Install and choose a workflow
 
@@ -114,9 +114,10 @@ volume
 plot_volume(volume, main="Synthetic spatial sweep reconstructed in R")
 ```
 
-A time sequence alone is insufficient. Here every frame has a known
-image-to-world pose. Unobserved voxels remain `NA`, and `volume$weights` records
-coverage. The reconstruction vignette develops geometry, 3D display and export.
+A time sequence alone is insufficient. In this example, the image-to-world
+pose is known for each frame. Unobserved voxels remain `NA`, and
+`volume$weights` records coverage. The reconstruction vignette develops
+geometry, 3D display and export.
 
 ## Use external datasets deliberately
 
