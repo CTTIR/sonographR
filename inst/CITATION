@@ -1,6 +1,6 @@
 bibentry("Manual",
   title = "sonographR: Calibrated Ultrasound Analysis and Reconstruction for Research",
-  author = person("R.", "Heller"),
+  author = person("R.", "Heller", comment = c(ORCID = "0000-0001-8006-9742")),
   year = "2026",
   note = "R package version 0.1.0",
   url = "https://github.com/CTTIR/sonographR")

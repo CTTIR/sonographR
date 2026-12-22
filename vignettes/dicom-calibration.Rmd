@@ -1,11 +1,14 @@
 ---
 title: "DICOM deep dive: calibration, colour, timing and disclosure"
+author: "R. Heller ([ORCID 0000-0001-8006-9742](https://orcid.org/0000-0001-8006-9742))"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{DICOM deep dive: calibration, colour, timing and disclosure}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
+
+The Zenodo DOI `10.5281/zenodo.25522735` is reserved for `sonographR` and will resolve after publication.
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(collapse=TRUE,comment="#>")

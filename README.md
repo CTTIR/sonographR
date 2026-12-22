@@ -1,5 +1,7 @@
 # sonographR <picture class="cttir-readme-logo"><source class="cttir-logo-dark-source" media="(prefers-color-scheme: dark)" srcset="man/figures/logo-with-name-dark.png" /><img src="man/figures/logo-with-name.png" align="right" alt="sonographR hex logo" width="120" height="139" /></picture>
 
+The Zenodo DOI `10.5281/zenodo.25522735` is reserved for `sonographR` and will resolve after publication.
+
 **Calibrated ultrasound research, from acquisition records to 3D reconstruction.**
 
 [![R-CMD-check](https://github.com/CTTIR/sonographR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/CTTIR/sonographR/actions/workflows/R-CMD-check.yaml)
